@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dompet Escrow &amp; Tarik Rekening — ReWear.ID Mitra</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Bagi Hasil Transparan 90% Upah Bersih / 10% Komisi Platform</span>
+        <h1>Dompet <span class="script-accent">Escrow</span> Mitra</h1>
+      </div>
+      <span class="badge badge-sage" id="bankBadge">Bank BRI •••• 4821</span>
+    </div>
+
+    <div class="split-equal">
+      <section class="card stack-md">
+        <div class="card-soft">
+          <span class="tiny muted">Saldo Cair Siap Tarik</span>
+          <div class="metric-val" style="color:var(--sage-dark); font-size:2rem;" id="wAvail">Rp840.000</div>
+          <div class="divider"></div>
+          <div class="row-between small muted">
+            <span>Dana Tertahan di Escrow (Menunggu Selesai)</span>
+            <strong id="wHeld">Rp175.500</strong>
+          </div>
+        </div>
+
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px;">Riwayat Transaksi &amp; Pencairan</p>
+          <div class="stack-sm" id="ledgerList"></div>
+        </div>
+      </section>
+
+      <section class="card stack-md">
+        <div>
+          <span class="eyebrow">Pencairan Saldo Cair</span>
+          <h2>Tarik ke Rekening</h2>
+        </div>
+
+        <div class="card-sand row-between small">
+          <div>
+            <strong>Bank BRI •••• 4821</strong>
+            <p class="tiny muted">a.n. Sari Rahmawati • Tersimpan</p>
+          </div>
+          <span class="badge badge-sage">Aktif</span>
+        </div>
+
+        <form id="withdrawForm" class="stack-sm">
+          <div class="field" style="margin:0;">
+            <label for="wdAmount">Nominal Penarikan (Min. Rp50.000)</label>
+            <input class="input" id="wdAmount" type="number" min="50000" step="10000" value="250000" required />
+          </div>
+          <div class="chip-row" id="wdChips">
+            <button type="button" class="chip" data-val="100000">Rp100.000</button>
+            <button type="button" class="chip active" data-val="250000">Rp250.000</button>
+            <button type="button" class="chip" data-val="500000">Rp500.000</button>
+            <button type="button" class="chip" data-val="all">Tarik Semua</button>
+          </div>
+
+          <div class="card-sand small stack-sm" style="margin-top:6px;">
+            <div class="row-between"><span class="muted">Biaya Transfer (Simulasi)</span><span>Rp0</span></div>
+            <div class="row-between"><span class="muted">Estimasi Masuk</span><span>Maks. 1×24 jam kerja</span></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px;">Konfirmasi Tarik Saldo</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script>
+    initAppShell('mitra-dompet', 'mitra');
+
+    function renderWallet() {
+      const s = getState();
+      document.getElementById('wAvail').textContent = formatRp(s.wallet.available);
+      document.getElementById('wHeld').textContent = formatRp(s.wallet.escrowHeld);
+      document.getElementById('ledgerList').innerHTML = s.wallet.history.map(h => `
+        <div class="card-sand row-between small">
+          <div>
+            <strong>${h.id} • ${h.label}</strong>
+            <p class="tiny muted">${h.date} • ${h.status}</p>
+          </div>
+          <strong style="color:${h.amount >= 0 ? 'var(--sage-dark)' : 'var(--ink)'};">
+            ${h.amount >= 0 ? '+' : ''}${formatRp(h.amount)}
+          </strong>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('#wdChips .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('#wdChips .chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        const val = c.dataset.val === 'all' ? getState().wallet.available : Number(c.dataset.val);
+        document.getElementById('wdAmount').value = val;
+      });
+    });
+
+    document.getElementById('withdrawForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const amount = Number(document.getElementById('wdAmount').value);
+      const avail = getState().wallet.available;
+      if (amount < 50000 || amount > avail) {
+        showToast('Nominal tidak valid atau melebihi saldo cair.');
+        return;
+      }
+      updateState(s => {
+        s.wallet.available -= amount;
+        s.wallet.history.unshift({
+          id: 'WD-' + Math.floor(10 + Math.random() * 89),
+          label: `Penarikan ke ${s.auth.mitraBank}`,
+          amount: -amount,
+          status: 'Diproses',
+          date: 'Baru saja'
+        });
+      });
+      showToast(`Penarikan ${formatRp(amount)} ke BRI berhasil diajukan.`);
+      renderWallet();
+    });
+
+    renderWallet();
+  </script>
+</body>
+</html>

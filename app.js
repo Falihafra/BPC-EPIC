@@ -24,8 +24,7 @@ function initAppShell(activeKey, expectedRole = 'konsumen') {
       <div class="floating-nav-wrap">
         <nav class="floating-nav" id="mainFloatingNav" aria-label="Navigasi Utama">
           <a href="${isMitra ? 'mitra-dashboard.html' : 'beranda.html'}" class="brand-mark">
-            <img src="assets/logo.png" alt="ReWear.ID" class="brand-logo" />
-            <!-- Hapus baris <span>ReWear.ID</span> di bawah ini jika di dalam gambar logomu SUDAH ada teks "ReWear.ID" -->
+            <img src="logo.png" alt="ReWear.ID" class="brand-logo" />
             <span>ReWear.ID</span>
             <span class="role-pill ${isMitra ? 'mitra' : ''}">${isMitra ? 'Mitra' : 'Konsumen'}</span>
           </a>
@@ -65,7 +64,6 @@ function initAppShell(activeKey, expectedRole = 'konsumen') {
     toggleBtn?.addEventListener('click', () => drawer.classList.toggle('open'));
   }
 
-  // Toast container
   if (!document.getElementById('appToast')) {
     const t = document.createElement('div');
     t.id = 'appToast';
@@ -84,7 +82,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-// Flat 2D Editorial Garment SVG Renderer (strictly 2D, no 3D/sablon)
 function renderFlatGarmentSVG(options = {}) {
   const { style = 'Crop Jacket', perca = 'Perca Batik Kawung', showTechLines = false, measurements = null } = options;
   const isTenun = perca.toLowerCase().includes('tenun');
@@ -119,47 +116,33 @@ function renderFlatGarmentSVG(options = {}) {
         <line x1="300" y1="8" x2="300" y2="262"/>
       </g>` : ''}
 
-    <!-- Sleeves -->
     <path d="M122 54 L66 106 L86 198 L116 190 L118 110 Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="1.8"/>
     <path d="M238 54 L294 106 L274 198 L244 190 L242 110 Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="1.8"/>
-
-    <!-- Torso -->
     <path d="M122 54 L238 54 L244 192 L116 192 Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="1.8"/>
     <line x1="180" y1="62" x2="180" y2="192" stroke="${strokeColor}" stroke-width="1.4"/>
-
-    <!-- Perca Nusantara Collar -->
     <path d="M148 48 L180 74 L212 48 L224 62 L180 86 L136 62 Z" fill="url(#${isTenun ? 'tenunPat' : 'kawungPat'})" stroke="${strokeColor}" stroke-width="1.5"/>
-
-    <!-- Perca Nusantara Chest Pockets -->
     <rect x="132" y="102" width="34" height="28" rx="3" fill="url(#${isTenun ? 'tenunPat' : 'kawungPat'})" stroke="${strokeColor}" stroke-width="1.3"/>
     <rect x="194" y="102" width="34" height="28" rx="3" fill="url(#${isTenun ? 'tenunPat' : 'kawungPat'})" stroke="${strokeColor}" stroke-width="1.3"/>
-
-    <!-- Wooden Buttons -->
     <circle cx="180" cy="108" r="3" fill="#F4B942" stroke="#5A4010" stroke-width="1"/>
     <circle cx="180" cy="136" r="3" fill="#F4B942" stroke="#5A4010" stroke-width="1"/>
     <circle cx="180" cy="164" r="3" fill="#F4B942" stroke="#5A4010" stroke-width="1"/>
-
-    <!-- Crop Cutting Line -->
     <line x1="94" y1="192" x2="266" y2="192" stroke="#B86B5E" stroke-width="2" stroke-dasharray="6 4"/>
     <text x="180" y="212" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#B86B5E">
       GARIS POTONG CROP (${m.cropLength} cm)
     </text>
-
     ${showTechLines ? `
       <g font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700" fill="#3F6F64">
         <line x1="122" y1="34" x2="238" y2="34" stroke="#629B8E" stroke-width="1.4"/>
         <text x="180" y="28" text-anchor="middle">Bahu ${m.shoulder} cm</text>
-
         <line x1="116" y1="150" x2="244" y2="150" stroke="#629B8E" stroke-width="1.2" stroke-dasharray="3 3"/>
         <text x="302" y="152" text-anchor="middle">LD ${m.chest} cm</text>
-
         <line x1="56" y1="106" x2="76" y2="198" stroke="#629B8E" stroke-width="1.3"/>
         <text x="38" y="156" text-anchor="middle">Lengan</text>
         <text x="38" y="168" text-anchor="middle">${m.sleeve} cm</text>
       </g>
     ` : `
       <text x="180" y="242" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" fill="#5A656B">
-        Flat 2D Live Mockup • ${style} + ${perca}
+        Flat 2D Live Mockup • ${style} +${perca}
       </text>
     `}
   </svg>`;

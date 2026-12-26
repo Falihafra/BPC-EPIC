@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studio AI 2D — ReWear.ID</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="floating-nav-root"></div>
@@ -21,7 +22,6 @@
       </div>
     </div>
 
-    <!-- Panel Pengaturan URL Cloudflare Worker (Tanpa Menaruh API Token di Frontend) -->
     <div class="card-sand" id="apiKeyBox" style="display:none; margin-bottom:22px;">
       <div class="row-between" style="flex-wrap:wrap;">
         <div style="flex:1; min-width:240px;">
@@ -38,7 +38,6 @@
     </div>
 
     <div class="split-main">
-      <!-- Kolom Kiri: Unggah Foto & Kustomisasi -->
       <section class="card stack-md">
         <div class="stack-sm">
           <div class="row-between">
@@ -113,7 +112,6 @@
         </button>
       </section>
 
-      <!-- Kolom Kanan: Hasil Mockup 2D, Analisis Foto & Tech-Pack -->
       <section class="card stack-md">
         <div class="row-between" style="flex-wrap:wrap;">
           <div>
@@ -123,7 +121,6 @@
           <span class="badge badge-mustard" id="apiModeBadge">Siap Generate</span>
         </div>
 
-        <!-- Toggle pratinjau antara Gambar AI Flux 2D dan Pola Garis Potong cm -->
         <div class="segmented" id="artworkModeToggle" style="display:none;">
           <button type="button" class="active" data-view="mockup">Mockup 2D AI (Flux)</button>
           <button type="button" data-view="techlines">Pola Garis Potong (cm)</button>
@@ -163,16 +160,16 @@
     <span>Cloudflare Workers AI • Llama 3.2 Vision + Flux Schnell</span>
   </footer>
 
-  <script src="js/store.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/api-generate.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script src="api-generate.js"></script>
   <script>
     initAppShell('studio', 'konsumen');
 
     let selectedFile = null;
     let baseGarment = 'Jaket Denim Lama';
     let latestLiveImage = null;
-    let currentView = 'mockup'; // 'mockup' | 'techlines'
+    let currentView = 'mockup';
 
     function renderArtworkArea(state) {
       const imgSrc = latestLiveImage || state.activeDesign.mockupImageUrl;

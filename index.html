@@ -4,16 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ReWear.ID — Masuk &amp; Daftar</title>
-  <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="auth-page">
-    <!-- Panel Editorial Kiri -->
     <section class="auth-editorial">
       <div class="brand-mark">
-        <img src="assets/logo.png" alt="ReWear.ID" class="brand-logo-auth" />
-        <!-- Hapus baris <span>ReWear.ID</span> di bawah ini jika di dalam gambar logomu SUDAH ada teks "ReWear.ID" -->
+        <img src="logo.png" alt="ReWear.ID" class="brand-logo-auth" />
         <span>ReWear.ID</span>
         <span class="role-pill">Lowokwaru, Malang</span>
       </div>
@@ -41,7 +39,6 @@
       </div>
     </section>
 
-    <!-- Panel Autentikasi Kanan -->
     <section class="auth-panel">
       <div class="card auth-card">
         <p class="eyebrow" style="margin-bottom:10px;">Pilih Peran Akun</p>
@@ -55,7 +52,6 @@
           <button type="button" class="tab-btn" data-mode="register">Daftar Akun Baru</button>
         </div>
 
-        <!-- FORM LOGIN -->
         <form id="loginForm">
           <h2 id="loginHeading" style="margin-bottom:6px;">Masuk sebagai Konsumen</h2>
           <p class="small muted" id="loginSub" style="margin-bottom:18px;">
@@ -74,7 +70,6 @@
           </button>
         </form>
 
-        <!-- FORM DAFTAR KONSUMEN -->
         <form id="registerKonsumenForm" style="display:none;">
           <h2 style="margin-bottom:6px;">Daftar Akun Konsumen</h2>
           <p class="small muted" style="margin-bottom:16px;">Gratis 3 kuota AI Live Mockup 2D setiap hari.</p>
@@ -101,14 +96,12 @@
           <button type="submit" class="btn btn-primary btn-full">Buat Akun &amp; Masuk Beranda</button>
         </form>
 
-        <!-- FORM DAFTAR MITRA (2 LANGKAH) -->
         <form id="registerMitraForm" style="display:none;">
           <div class="row-between" style="margin-bottom:12px;">
             <h2>Daftar Jadi Akun Mitra</h2>
             <span class="badge badge-mustard" id="mitraStepBadge">Langkah 1 / 2</span>
           </div>
 
-          <!-- Step 1 -->
           <div id="mitraStep1">
             <p class="small muted" style="margin-bottom:14px;">Khusus penjahit &amp; UMKM fesyen lokal. Pembuatan portofolio digital gratis.</p>
             <div class="field">
@@ -133,7 +126,6 @@
             <button type="button" class="btn btn-primary btn-full" id="nextMitraStepBtn">Lanjut ke Tahap Kurasi</button>
           </div>
 
-          <!-- Step 2 -->
           <div id="mitraStep2" style="display:none;">
             <p class="small muted" style="margin-bottom:14px;">Lengkapi kesiapan alat dan portofolio awal (tanpa unggah KTP/NPWP di tahap ini).</p>
             <div class="field">
@@ -162,7 +154,7 @@
     </section>
   </main>
 
-  <script src="js/store.js"></script>
+  <script src="store.js"></script>
   <script>
     let currentRole = 'konsumen';
     let currentMode = 'login';
