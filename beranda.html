@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — ReWear.ID</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <!-- Hero Editorial -->
+    <section class="editorial-hero">
+      <div class="stack-md">
+        <span class="eyebrow" id="greetLabel">Selamat Datang, Nadia Rahma</span>
+        <h1>Ubah Baju Lamamu Jadi <span class="script-accent">Karya Baru</span> Tanpa Beli Baru.</h1>
+        <p class="muted">
+          Unggah foto pakaian yang menumpuk di lemari, padukan dengan <strong>perca Batik &amp; Tenun Nusantara</strong>,
+          dan kirim <strong>Digital Tech-Pack (cm)</strong> langsung ke penjahit terkurasi Lowokwaru, Malang.
+        </p>
+
+        <div class="card-soft">
+          <div class="row-between">
+            <span class="small"><strong>Kuota AI Gratis Hari Ini</strong></span>
+            <span class="badge badge-sage" id="quotaText">2 / 3 Generasi</span>
+          </div>
+          <div class="quota-bar" id="quotaBar"></div>
+          <div class="row-between small muted">
+            <span>Diperbarui otomatis pukul 00.00 WIB</span>
+            <a href="profil.html#topup" style="color:var(--sage-dark); font-weight:600;">+ Top-Up Kuota</a>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="studio-ai.html" class="btn btn-primary">Mulai Desain di Studio AI</a>
+          <a href="pesanan.html" class="btn btn-outline">Pantau Pesanan #RW-104</a>
+        </div>
+      </div>
+
+      <div class="artwork-stage">
+        <div class="row-between" style="margin-bottom:10px;">
+          <span class="badge badge-sage">AI Live Mockup 2D</span>
+          <span class="tiny muted">Bukan 3D / Bukan Sablon</span>
+        </div>
+        <div id="heroMockupSvg"></div>
+      </div>
+    </section>
+
+    <!-- Rekomendasi & Inspirasi Upcycle (Bukan E-Commerce Thrift) -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Rekomendasi &amp; Portofolio Upcycle</span>
+          <h2>Inspirasi Desain <span class="script-accent">Perca Nusantara</span></h2>
+        </div>
+        <div class="chip-row" id="filterChips">
+          <button class="chip active" data-filter="all">Semua</button>
+          <button class="chip" data-filter="Crop Jacket">Crop Jacket</button>
+          <button class="chip" data-filter="Streetwear">Streetwear</button>
+          <button class="chip" data-filter="Modifikasi Model">Blazer</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="inspirationGrid"></div>
+    </section>
+
+    <!-- Referral Organik & Group Order -->
+    <section class="section">
+      <div class="card-sand row-between" style="flex-wrap:wrap;">
+        <div style="max-width:620px;">
+          <span class="eyebrow">Ajak Teman Sekelas • Antar Langsung Rp0</span>
+          <h3 style="margin:6px 0;">Bagikan Kode Referral &amp; Kumpulkan Eco-Points</h3>
+          <p class="small muted">
+            Gunakan kode <strong>REWEAR-MLG</strong> untuk potongan ongkos jahit saat <em>checkout</em>.
+            Saldo Eco-Points kamu saat ini: <strong id="ecoPointsVal">120 poin</strong>.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span class="badge badge-mustard" style="padding:9px 16px; font-size:0.86rem;">REWEAR-MLG</span>
+          <button class="btn btn-primary btn-sm" id="copyRefBtn">Salin Kode</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>ReWear.ID — Pilot Fesyen Sirkular Lowokwaru, Kota Malang</span>
+    <span>AI Mockup 2D • Digital Tech-Pack • Escrow 90/10 • Pre-Cutting Check</span>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initAppShell('beranda', 'konsumen');
+    const state = getState();
+
+    document.getElementById('greetLabel').textContent = `Halo, ${state.auth.userName} • ${state.auth.userCity}`;
+    document.getElementById('quotaText').textContent = `${state.quota.freeRemaining} / ${state.quota.freeMax} Generasi`;
+    document.getElementById('ecoPointsVal').textContent = `${state.ecoPoints} poin`;
+    document.getElementById('quotaBar').innerHTML = Array.from({ length: state.quota.freeMax })
+      .map((_, i) => `<div class="quota-seg ${i < state.quota.freeRemaining ? 'filled' : ''}"></div>`).join('');
+
+    document.getElementById('heroMockupSvg').innerHTML = renderFlatGarmentSVG({
+      style: 'Crop Jacket',
+      perca: 'Perca Batik Kawung',
+      measurements: state.measurements
+    });
+
+    const INSPIRATIONS = [
+      { title: 'Crop Jacket Perca Kawung', base: 'Dari: Jaket Denim Lama', style: 'Crop Jacket', perca: 'Perca Batik Kawung', price: 65000, tag: 'Before–After' },
+      { title: 'Kemeja Streetwear Tenun', base: 'Dari: Kemeja Kebesaran', style: 'Streetwear', perca: 'Perca Tenun Nusantara', price: 50000, tag: 'Portofolio Mitra' },
+      { title: 'Blazer Vest Patchwork', base: 'Dari: Blazer Lama', style: 'Modifikasi Model', perca: 'Perca Batik Kawung', price: 75000, tag: 'Before–After' }
+    ];
+
+    function renderGrid(filter = 'all') {
+      const list = filter === 'all' ? INSPIRATIONS : INSPIRATIONS.filter(x => x.style === filter);
+      document.getElementById('inspirationGrid').innerHTML = list.map(item => `
+        <article class="card card-hover stack-sm">
+          <div class="row-between">
+            <span class="badge badge-sage">${item.tag}</span>
+            <span class="tiny muted">Est. ${formatRp(item.price)}</span>
+          </div>
+          ${renderFlatGarmentSVG({ style: item.style, perca: item.perca })}
+          <div>
+            <h3>${item.title}</h3>
+            <p class="small muted">${item.base} • ${item.perca}</p>
+          </div>
+          <button class="btn btn-soft btn-full btn-sm" onclick="useTemplate('${item.style}','${item.perca}','${item.title}')">
+            Coba di Studio AI
+          </button>
+        </article>
+      `).join('');
+    }
+
+    window.useTemplate = function(style, perca, title) {
+      updateState(s => { s.activeDesign.style = style; s.activeDesign.perca = perca; s.activeDesign.title = title; });
+      window.location.href = 'studio-ai.html';
+    };
+
+    document.querySelectorAll('#filterChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterChips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('copyRefBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText('REWEAR-MLG');
+      showToast('Kode referral REWEAR-MLG disalin.');
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>

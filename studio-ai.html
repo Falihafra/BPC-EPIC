@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio AI 2D — ReWear.ID</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">AI Live Mockup 2D &amp; Generator Tech-Pack</span>
+        <h1>Studio AI <span class="script-accent">Upcycle</span></h1>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <span class="badge badge-sage" id="studioQuotaBadge">Sisa Gratis: 2/3</span>
+        <button type="button" class="btn btn-outline btn-sm" id="toggleApiKeyBtn">Hubungkan Cloudflare AI</button>
+      </div>
+    </div>
+
+    <!-- Panel Pengaturan URL Cloudflare Worker (Tanpa Menaruh API Token di Frontend) -->
+    <div class="card-sand" id="apiKeyBox" style="display:none; margin-bottom:22px;">
+      <div class="row-between" style="flex-wrap:wrap;">
+        <div style="flex:1; min-width:240px;">
+          <p class="small"><strong>URL Cloudflare Worker (Llama Vision + Flux 2D Gratis)</strong></p>
+          <p class="tiny muted">
+            Cukup tempel URL Worker <code>*.workers.dev</code> milikmu. Token API tetap aman di dalam Cloudflare.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex:1; min-width:260px;">
+          <input class="input" id="workerUrlInput" type="url" placeholder="https://rewear-ai.akunmu.workers.dev" />
+          <button type="button" class="btn btn-primary btn-sm" id="saveApiKeyBtn">Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-main">
+      <!-- Kolom Kiri: Unggah Foto & Kustomisasi -->
+      <section class="card stack-md">
+        <div class="stack-sm">
+          <div class="row-between">
+            <p class="eyebrow">1. Foto Pakaian Lamamu</p>
+            <button type="button" class="btn btn-outline btn-sm" id="sampleDenimBtn">Pakai Contoh Denim</button>
+          </div>
+          <label class="dropzone" for="garmentFileInput">
+            <input type="file" id="garmentFileInput" accept="image/*" hidden />
+            <strong id="uploadLabel">Klik untuk Unggah Foto Baju Lama</strong>
+            <p class="tiny muted" style="margin-top:4px;">
+              Foto baju tampak depan utuh agar Llama Vision akurat membaca warna, bahan, dan potongan aslinya.
+            </p>
+          </label>
+          <img
+            id="uploadedPreview"
+            alt="Pratinjau pakaian lama"
+            style="display:none; max-height:190px; width:auto; border-radius:12px; border:1px solid var(--border);"
+          />
+        </div>
+
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px;">2. Pilih Template Cepat atau Kustom Manual</p>
+          <div class="chip-row" id="templateRow">
+            <button type="button" class="chip active" data-style="Crop Jacket" data-perca="Perca Batik Kawung">Crop Jacket Kawung</button>
+            <button type="button" class="chip" data-style="Streetwear" data-perca="Perca Tenun Nusantara">Kemeja Streetwear Tenun</button>
+            <button type="button" class="chip" data-style="Modifikasi Model" data-perca="Perca Batik Kawung">Blazer Vest Patchwork</button>
+            <button type="button" class="chip" data-style="Kustom Manual" data-perca="Perca Batik Kawung">Mode Kustom Manual</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="field" style="margin:0;">
+            <label for="styleSelect">Gaya Jahitan</label>
+            <select class="select" id="styleSelect">
+              <option value="Crop Jacket">Crop Jacket</option>
+              <option value="Streetwear">Streetwear</option>
+              <option value="Modifikasi Model">Modifikasi Model</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="percaSelect">Perca Nusantara</label>
+            <select class="select" id="percaSelect">
+              <option value="Perca Batik Kawung">Perca Batik Kawung</option>
+              <option value="Perca Tenun Nusantara">Perca Tenun Nusantara</option>
+              <option value="Benang & Kancing Kontras">Benang &amp; Kancing Kontras</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px;">3. Titik Penempatan Perca</p>
+          <div class="chip-row" id="areaChips">
+            <button type="button" class="chip active">Kerah</button>
+            <button type="button" class="chip active">Saku Dada</button>
+            <button type="button" class="chip">Manset Lengan</button>
+            <button type="button" class="chip">Panel Punggung</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin:0;">
+          <label for="customPrompt">Arahan Desain (Kustom Manual)</label>
+          <textarea class="textarea" id="customPrompt">Potong panjang jaket jadi model crop 48 cm, tambahkan aksen perca Batik Kawung di bagian kerah dan saku dada, ganti kancing kayu.</textarea>
+        </div>
+
+        <div class="card-soft row-between small">
+          <span>Acuan Ukuran Profil: <strong id="sizePreviewTxt">LD 92 • Crop 48 • Lengan 56 cm</strong></span>
+          <a href="profil.html" style="color:var(--sage-dark); font-weight:600;">Ubah</a>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" id="generateBtn">
+          Buat AI Live Mockup 2D Sekarang
+        </button>
+      </section>
+
+      <!-- Kolom Kanan: Hasil Mockup 2D, Analisis Foto & Tech-Pack -->
+      <section class="card stack-md">
+        <div class="row-between" style="flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow">Hasil Pratinjau 2D Datar</span>
+            <h2 id="resultTitle">Crop Jacket Perca Batik Kawung</h2>
+          </div>
+          <span class="badge badge-mustard" id="apiModeBadge">Siap Generate</span>
+        </div>
+
+        <!-- Toggle pratinjau antara Gambar AI Flux 2D dan Pola Garis Potong cm -->
+        <div class="segmented" id="artworkModeToggle" style="display:none;">
+          <button type="button" class="active" data-view="mockup">Mockup 2D AI (Flux)</button>
+          <button type="button" data-view="techlines">Pola Garis Potong (cm)</button>
+        </div>
+
+        <div class="artwork-stage" id="resultArtwork"></div>
+
+        <div class="card-soft small">
+          <strong>Analisis Foto Pakaian AI:</strong>
+          <p class="muted" id="detectedGarmentTxt" style="margin-top:4px;">
+            Unggah foto pakaian lama agar Llama Vision menganalisis warna, bahan, dan kondisi serat awal.
+          </p>
+        </div>
+
+        <p class="small muted" id="resultSummary">
+          Klik tombol di sebelah kiri untuk menghasilkan pratinjau 2D dan instruksi pola Digital Tech-Pack (cm).
+        </p>
+
+        <div class="card-sand stack-sm">
+          <div class="row-between">
+            <strong class="small">Ringkasan Digital Tech-Pack (cm)</strong>
+            <strong style="color:var(--sage-dark);" id="estPriceTxt">Est. Rp65.000</strong>
+          </div>
+          <ul id="techNotesList" class="small muted" style="padding-left:18px; display:grid; gap:6px;"></ul>
+        </div>
+
+        <div class="grid-2" style="gap:10px;">
+          <button type="button" class="btn btn-outline" id="saveFavBtn">Simpan Favorit</button>
+          <a href="penjahit.html" class="btn btn-primary">Pilih Penjahit Lokal</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>ReWear.ID — Studio AI Live Mockup 2D (Tanpa 3D / AR / Sablon)</span>
+    <span>Cloudflare Workers AI • Llama 3.2 Vision + Flux Schnell</span>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/api-generate.js"></script>
+  <script>
+    initAppShell('studio', 'konsumen');
+
+    let selectedFile = null;
+    let baseGarment = 'Jaket Denim Lama';
+    let latestLiveImage = null;
+    let currentView = 'mockup'; // 'mockup' | 'techlines'
+
+    function renderArtworkArea(state) {
+      const imgSrc = latestLiveImage || state.activeDesign.mockupImageUrl;
+      const toggleEl = document.getElementById('artworkModeToggle');
+      const artworkBox = document.getElementById('resultArtwork');
+
+      toggleEl.style.display = imgSrc ? 'grid' : 'none';
+      toggleEl.querySelectorAll('button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === currentView);
+      });
+
+      if (imgSrc && currentView === 'mockup') {
+        artworkBox.innerHTML = `
+          <img src="${imgSrc}" alt="AI Live Mockup 2D ${state.activeDesign.title}" style="width:100%; border-radius:12px; border:1px solid var(--border);" />
+        `;
+      } else {
+        artworkBox.innerHTML = renderFlatGarmentSVG({
+          style: state.activeDesign.style,
+          perca: state.activeDesign.perca,
+          showTechLines: true,
+          measurements: state.measurements
+        });
+      }
+    }
+
+    function syncStudioUI(liveImageOverride = null) {
+      if (liveImageOverride) {
+        latestLiveImage = liveImageOverride;
+        currentView = 'mockup';
+      }
+
+      const s = getState();
+      document.getElementById('studioQuotaBadge').textContent =
+        `Sisa Gratis: ${s.quota.freeRemaining}/${s.quota.freeMax}${s.quota.topUpSaved ? ` (+${s.quota.topUpSaved} Top-Up)` : ''}`;
+      document.getElementById('sizePreviewTxt').textContent =
+        `LD ${s.measurements.chest} • Crop ${s.measurements.cropLength} • Lengan ${s.measurements.sleeve} cm`;
+      document.getElementById('styleSelect').value = s.activeDesign.style || 'Crop Jacket';
+      document.getElementById('percaSelect').value = s.activeDesign.perca || 'Perca Batik Kawung';
+      document.getElementById('resultTitle').textContent = s.activeDesign.title;
+      document.getElementById('estPriceTxt').textContent = `Est. ${formatRp(s.activeDesign.estPrice)}`;
+      document.getElementById('detectedGarmentTxt').textContent =
+        s.activeDesign.detectedGarment || 'Unggah foto pakaian lama untuk analisis visual otomatis.';
+      document.getElementById('techNotesList').innerHTML = (s.activeDesign.techNotes || [])
+        .map(n => `<li>${n}</li>`).join('');
+      document.getElementById('workerUrlInput').value = s.cloudflareWorkerUrl || '';
+
+      renderArtworkArea(s);
+    }
+
+    document.querySelectorAll('#artworkModeToggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.view;
+        renderArtworkArea(getState());
+      });
+    });
+
+    document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
+      const box = document.getElementById('apiKeyBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+
+    document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+      const val = document.getElementById('workerUrlInput').value.trim();
+      updateState(s => { s.cloudflareWorkerUrl = val; });
+      showToast(val ? 'URL Cloudflare Worker tersimpan!' : 'URL dikosongkan (mode simulasi lokal).');
+    });
+
+    document.getElementById('garmentFileInput').addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      selectedFile = f;
+      baseGarment = f.name.replace(/\.[^.]+$/, '');
+      document.getElementById('uploadLabel').textContent = `Foto Siap Dianalisis: ${f.name}`;
+      const img = document.getElementById('uploadedPreview');
+      img.src = URL.createObjectURL(f);
+      img.style.display = 'block';
+    });
+
+    document.getElementById('sampleDenimBtn').addEventListener('click', () => {
+      selectedFile = null;
+      baseGarment = 'Jaket Denim Lama';
+      document.getElementById('garmentFileInput').value = '';
+      document.getElementById('uploadedPreview').style.display = 'none';
+      document.getElementById('uploadLabel').textContent = 'Contoh Aktif: Jaket Denim Lama (Cek Serat Awal: Baik)';
+      showToast('Contoh Jaket Denim Lama dipilih.');
+    });
+
+    document.querySelectorAll('#templateRow .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#templateRow .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        if (chip.dataset.style !== 'Kustom Manual') {
+          document.getElementById('styleSelect').value = chip.dataset.style;
+          document.getElementById('percaSelect').value = chip.dataset.perca;
+        } else {
+          document.getElementById('customPrompt').focus();
+        }
+      });
+    });
+
+    document.querySelectorAll('#areaChips .chip').forEach(c => {
+      c.addEventListener('click', () => c.classList.toggle('active'));
+    });
+
+    document.getElementById('generateBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('generateBtn');
+      const style = document.getElementById('styleSelect').value;
+      const perca = document.getElementById('percaSelect').value;
+      const promptText = document.getElementById('customPrompt').value.trim();
+      const areas = [...document.querySelectorAll('#areaChips .chip.active')].map(c => c.textContent);
+
+      btn.disabled = true;
+      btn.textContent = selectedFile
+        ? 'Menganalisis Foto (Llama Vision) & Membuat Mockup 2D...'
+        : 'Membuat AI Live Mockup 2D & Digital Tech-Pack...';
+
+      try {
+        const res = await generateUpcycleMockupAndTechPack({
+          baseGarment,
+          style,
+          perca,
+          promptText,
+          areas,
+          measurements: getState().measurements,
+          uploadedFile: selectedFile
+        });
+
+        document.getElementById('resultSummary').textContent = `${res.summary} ${res.fiberReminder}`;
+        document.getElementById('apiModeBadge').textContent = res.usedCloudflare
+          ? (res.usedVision ? 'Cloudflare Vision + Flux 2D' : 'Cloudflare Flux 2D')
+          : 'Simulasi 2D Lokal';
+
+        syncStudioUI(res.mockupImageUrl || null);
+        showToast(
+          res.usedVision
+            ? 'Foto berhasil dianalisis Llama Vision & Mockup 2D selesai!'
+            : 'Mockup 2D & Digital Tech-Pack berhasil dibuat.'
+        );
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Buat AI Live Mockup 2D Sekarang';
+      }
+    });
+
+    document.getElementById('saveFavBtn').addEventListener('click', () => {
+      const d = getState().activeDesign;
+      updateState(s => {
+        s.favorites.unshift({
+          id: 'fav-' + Date.now(),
+          title: d.title,
+          base: d.baseGarment,
+          style: d.style,
+          perca: d.perca,
+          estPrice: d.estPrice,
+          source: 'Mockup AI Kamu'
+        });
+      });
+      showToast('Desain disimpan ke Desain Favorit di halaman Profil.');
+    });
+
+    syncStudioUI();
+  </script>
+</body>
+</html>

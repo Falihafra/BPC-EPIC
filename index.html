@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReWear.ID — Masuk &amp; Daftar</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <!-- Panel Editorial Kiri -->
+    <section class="auth-editorial">
+      <div class="brand-mark">
+        <img src="assets/logo.png" alt="ReWear.ID" class="brand-logo-auth" />
+        <!-- Hapus baris <span>ReWear.ID</span> di bawah ini jika di dalam gambar logomu SUDAH ada teks "ReWear.ID" -->
+        <span>ReWear.ID</span>
+        <span class="role-pill">Lowokwaru, Malang</span>
+      </div>
+
+      <div class="stack-md" style="max-width:480px;">
+        <span class="eyebrow">Fesyen Sirkular Berbasis AI &amp; Penjahit Lokal</span>
+        <h1>Jahit Ulang <span class="script-accent">Pakaian Lamamu</span> Jadi Karya Baru.</h1>
+        <p class="muted">
+          Rancang pratinjau <strong>AI Live Mockup 2D</strong> dengan sentuhan <strong>perca Nusantara</strong>,
+          diterjemahkan langsung ke <strong>Digital Tech-Pack (cm)</strong> untuk penjahit UMKM terkurasi —
+          aman dengan <em>Escrow</em> dan <em>Pre-Cutting Check</em>.
+        </p>
+        <div class="chip-row">
+          <span class="badge badge-sage">AI Mockup 2D &amp; Tech-Pack cm</span>
+          <span class="badge badge-mustard">Bagi Hasil Mitra 90% / 10%</span>
+          <span class="badge">Garansi Revisi 2×24 Jam</span>
+        </div>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.72);">
+        <p class="tiny eyebrow" style="margin-bottom:6px;">Jaminan Privasi Data</p>
+        <p class="small muted">
+          Foto pakaian lama dan data ukuran tubuh dilindungi enkripsi sistem dan hanya dipakai untuk pengerjaan pesanan jahitmu.
+        </p>
+      </div>
+    </section>
+
+    <!-- Panel Autentikasi Kanan -->
+    <section class="auth-panel">
+      <div class="card auth-card">
+        <p class="eyebrow" style="margin-bottom:10px;">Pilih Peran Akun</p>
+        <div class="segmented" id="roleSwitcher">
+          <button type="button" class="active" data-role="konsumen">Konsumen</button>
+          <button type="button" data-role="mitra">Mitra Penjahit</button>
+        </div>
+
+        <div class="tabs" style="margin-top:18px;">
+          <button type="button" class="tab-btn active" data-mode="login">Masuk</button>
+          <button type="button" class="tab-btn" data-mode="register">Daftar Akun Baru</button>
+        </div>
+
+        <!-- FORM LOGIN -->
+        <form id="loginForm">
+          <h2 id="loginHeading" style="margin-bottom:6px;">Masuk sebagai Konsumen</h2>
+          <p class="small muted" id="loginSub" style="margin-bottom:18px;">
+            Lanjut merancang pakaian lama di Studio AI dan pantau pesanan jahitmu.
+          </p>
+          <div class="field">
+            <label for="loginIdentity">Email atau Nomor WhatsApp</label>
+            <input class="input" id="loginIdentity" type="text" value="nadia.rahma@student.ac.id" required />
+          </div>
+          <div class="field">
+            <label for="loginPass">Kata Sandi</label>
+            <input class="input" id="loginPass" type="password" value="rewear2026" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+            Masuk ke Beranda Konsumen
+          </button>
+        </form>
+
+        <!-- FORM DAFTAR KONSUMEN -->
+        <form id="registerKonsumenForm" style="display:none;">
+          <h2 style="margin-bottom:6px;">Daftar Akun Konsumen</h2>
+          <p class="small muted" style="margin-bottom:16px;">Gratis 3 kuota AI Live Mockup 2D setiap hari.</p>
+          <div class="field">
+            <label for="regNama">Nama Lengkap</label>
+            <input class="input" id="regNama" type="text" placeholder="Contoh: Nadia Rahma" required />
+          </div>
+          <div class="field">
+            <label>Nomor WhatsApp / Email</label>
+            <input class="input" type="text" placeholder="0812-xxxx-xxxx" required />
+          </div>
+          <div class="field">
+            <label for="regKota">Domisili</label>
+            <input class="input" id="regKota" type="text" value="Lowokwaru, Kota Malang" required />
+          </div>
+          <div class="field">
+            <label>Kode Referral (Opsional)</label>
+            <input class="input" type="text" placeholder="Contoh: REWEAR-MLG" />
+          </div>
+          <div class="field">
+            <label>Kata Sandi</label>
+            <input class="input" type="password" placeholder="Minimal 8 karakter" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Buat Akun &amp; Masuk Beranda</button>
+        </form>
+
+        <!-- FORM DAFTAR MITRA (2 LANGKAH) -->
+        <form id="registerMitraForm" style="display:none;">
+          <div class="row-between" style="margin-bottom:12px;">
+            <h2>Daftar Jadi Akun Mitra</h2>
+            <span class="badge badge-mustard" id="mitraStepBadge">Langkah 1 / 2</span>
+          </div>
+
+          <!-- Step 1 -->
+          <div id="mitraStep1">
+            <p class="small muted" style="margin-bottom:14px;">Khusus penjahit &amp; UMKM fesyen lokal. Pembuatan portofolio digital gratis.</p>
+            <div class="field">
+              <label for="mUsaha">Nama Usaha / Penjahit</label>
+              <input class="input" id="mUsaha" type="text" placeholder="Contoh: Jahit Bu Sari" required />
+            </div>
+            <div class="field">
+              <label for="mPemilik">Nama Pemilik &amp; WhatsApp</label>
+              <input class="input" id="mPemilik" type="text" placeholder="Sari Rahmawati • 0856-xxxx" required />
+            </div>
+            <div class="field">
+              <label>Alamat Bengkel / Kecamatan</label>
+              <input class="input" type="text" value="Lowokwaru, Kota Malang" required />
+            </div>
+            <div class="field">
+              <label>Kata Sandi</label>
+              <input class="input" type="password" placeholder="Buat kata sandi akun mitra" required />
+            </div>
+            <div class="card-soft small" style="margin-bottom:14px;">
+              Bagi hasil transparan: <strong>90% upah bersih mitra</strong> / <strong>10% komisi platform</strong>.
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="nextMitraStepBtn">Lanjut ke Tahap Kurasi</button>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="mitraStep2" style="display:none;">
+            <p class="small muted" style="margin-bottom:14px;">Lengkapi kesiapan alat dan portofolio awal (tanpa unggah KTP/NPWP di tahap ini).</p>
+            <div class="field">
+              <label>Kelengkapan Mesin Jahit</label>
+              <div class="chip-row" id="machineChips">
+                <button type="button" class="chip active">Mesin Jahit</button>
+                <button type="button" class="chip active">Mesin Obras</button>
+                <button type="button" class="chip">Mesin Neci</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Unggah Foto Portofolio Jahitan (Min. 2 foto)</label>
+              <input class="input" type="file" accept="image/*" multiple />
+            </div>
+            <label class="small muted" style="display:flex; gap:8px; align-items:start; margin-bottom:16px;">
+              <input type="checkbox" checked required style="margin-top:4px;" />
+              <span>Saya siap mengikuti uji kerapian jahitan &amp; menyetujui skema bagi hasil 90% mitra / 10% platform.</span>
+            </label>
+            <div class="grid-2" style="gap:10px;">
+              <button type="button" class="btn btn-outline" id="backMitraStepBtn">Kembali</button>
+              <button type="submit" class="btn btn-primary">Ajukan Kurasi Mitra</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script>
+    let currentRole = 'konsumen';
+    let currentMode = 'login';
+
+    const roleButtons = document.querySelectorAll('#roleSwitcher button');
+    const modeButtons = document.querySelectorAll('.tab-btn');
+    const loginForm = document.getElementById('loginForm');
+    const regKonsumen = document.getElementById('registerKonsumenForm');
+    const regMitra = document.getElementById('registerMitraForm');
+
+    function syncAuthView() {
+      roleButtons.forEach(b => b.classList.toggle('active', b.dataset.role === currentRole));
+      modeButtons.forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
+
+      loginForm.style.display = currentMode === 'login' ? 'block' : 'none';
+      regKonsumen.style.display = (currentMode === 'register' && currentRole === 'konsumen') ? 'block' : 'none';
+      regMitra.style.display = (currentMode === 'register' && currentRole === 'mitra') ? 'block' : 'none';
+
+      if (currentRole === 'mitra') {
+        document.getElementById('loginHeading').textContent = 'Masuk Portal Mitra Penjahit';
+        document.getElementById('loginSub').textContent = 'Kelola validasi pesanan, AI Digital Tech-Pack (cm), dan saldo Escrow.';
+        document.getElementById('loginIdentity').value = 'jahit.busari@rewear.id';
+        document.getElementById('loginSubmitBtn').textContent = 'Masuk ke Dasbor Mitra';
+      } else {
+        document.getElementById('loginHeading').textContent = 'Masuk sebagai Konsumen';
+        document.getElementById('loginSub').textContent = 'Lanjut merancang pakaian lama di Studio AI dan pantau pesanan jahitmu.';
+        document.getElementById('loginIdentity').value = 'nadia.rahma@student.ac.id';
+        document.getElementById('loginSubmitBtn').textContent = 'Masuk ke Beranda Konsumen';
+      }
+    }
+
+    roleButtons.forEach(b => b.addEventListener('click', () => { currentRole = b.dataset.role; syncAuthView(); }));
+    modeButtons.forEach(b => b.addEventListener('click', () => { currentMode = b.dataset.mode; syncAuthView(); }));
+
+    document.querySelectorAll('#machineChips .chip').forEach(c => {
+      c.addEventListener('click', () => c.classList.toggle('active'));
+    });
+
+    document.getElementById('nextMitraStepBtn').addEventListener('click', () => {
+      document.getElementById('mitraStep1').style.display = 'none';
+      document.getElementById('mitraStep2').style.display = 'block';
+      document.getElementById('mitraStepBadge').textContent = 'Langkah 2 / 2';
+    });
+
+    document.getElementById('backMitraStepBtn').addEventListener('click', () => {
+      document.getElementById('mitraStep2').style.display = 'none';
+      document.getElementById('mitraStep1').style.display = 'block';
+      document.getElementById('mitraStepBadge').textContent = 'Langkah 1 / 2';
+    });
+
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      updateState(s => { s.auth.role = currentRole; s.auth.loggedIn = true; });
+      window.location.href = currentRole === 'mitra' ? 'mitra-dashboard.html' : 'beranda.html';
+    });
+
+    regKonsumen.addEventListener('submit', e => {
+      e.preventDefault();
+      updateState(s => {
+        s.auth.role = 'konsumen';
+        s.auth.userName = document.getElementById('regNama').value || s.auth.userName;
+        s.auth.userCity = document.getElementById('regKota').value || s.auth.userCity;
+      });
+      window.location.href = 'beranda.html';
+    });
+
+    regMitra.addEventListener('submit', e => {
+      e.preventDefault();
+      updateState(s => {
+        s.auth.role = 'mitra';
+        s.auth.mitraName = document.getElementById('mUsaha').value || s.auth.mitraName;
+      });
+      window.location.href = 'mitra-dashboard.html';
+    });
+
+    syncAuthView();
+  </script>
+</body>
+</html>

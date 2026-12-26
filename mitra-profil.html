@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil &amp; Tiket Revisi — ReWear.ID Mitra</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Profil Usaha &amp; Jaminan Kualitas</span>
+        <h1>Jahit Bu Sari — <span class="script-accent">Portofolio</span></h1>
+      </div>
+      <span class="badge badge-mustard">4.9 ★ (38 Ulasan)</span>
+    </div>
+
+    <div class="split-equal">
+      <!-- Portofolio Digital Gratis -->
+      <section class="card stack-md">
+        <div class="row-between">
+          <div>
+            <span class="eyebrow">Layanan Mitra UMKM</span>
+            <h2>Portofolio Digital Gratis</h2>
+          </div>
+          <span class="badge badge-sage">Aktif di Sisi Konsumen</span>
+        </div>
+        <div class="grid-2" style="gap:12px;">
+          <div class="artwork-stage" id="mp1"></div>
+          <div class="artwork-stage" id="mp2"></div>
+        </div>
+        <p class="small muted">
+          Alamat Bengkel: Lowokwaru, Kota Malang • Kelengkapan: Mesin Jahit &amp; Mesin Obras.
+        </p>
+      </section>
+
+      <!-- Panel Klaim Garansi Revisi 2x24 Jam -->
+      <section class="card stack-md">
+        <div>
+          <span class="eyebrow">Perlindungan Konsumen &amp; Standar Mutu</span>
+          <h2>Tiket Garansi Revisi 2×24 Jam</h2>
+        </div>
+
+        <div class="card-alert stack-sm" id="revTicket">
+          <div class="row-between">
+            <strong style="color:var(--terracotta);">#RW-100 • Kemeja Perca Tenun</strong>
+            <span class="badge badge-alert">Selisih Lengan &gt; 2 cm</span>
+          </div>
+          <p class="small">
+            Konsumen melaporkan panjang lengan lebih panjang 2,5 cm dari Digital Tech-Pack (56 cm).
+            Wajib revisi gratis sebelum pencairan dana Escrow.
+          </p>
+          <button class="btn btn-primary btn-sm" id="finishRevBtn">Tandai Revisi Selesai</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initAppShell('mitra-profil', 'mitra');
+    document.getElementById('mp1').innerHTML = renderFlatGarmentSVG({ style: 'Crop Jacket', perca: 'Perca Batik Kawung' });
+    document.getElementById('mp2').innerHTML = renderFlatGarmentSVG({ style: 'Streetwear', perca: 'Perca Tenun Nusantara' });
+
+    document.getElementById('finishRevBtn').addEventListener('click', () => {
+      document.getElementById('revTicket').className = 'card-soft stack-sm';
+      document.getElementById('revTicket').innerHTML = `
+        <strong>#RW-100 • Revisi Selesai</strong>
+        <p class="small muted">Ukuran lengan telah disesuaikan kembali ke 56 cm (dalam toleransi ±2 cm).</p>
+      `;
+      showToast('Tiket revisi #RW-100 ditandai selesai.');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cari Penjahit &amp; Checkout Escrow — ReWear.ID</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Mitra Terkurasi • Lowokwaru, Kota Malang</span>
+        <h1>Pilih <span class="script-accent">Fashion Maker</span> Lokal</h1>
+      </div>
+      <span class="badge badge-sage">Lolos Uji Jahitan • Toleransi ≤ 2 cm</span>
+    </div>
+
+    <div class="split-main">
+      <!-- Daftar & Profil Penjahit -->
+      <section class="stack-md">
+        <div class="card card-hover" style="border-color:var(--sage);">
+          <div class="row-between" style="flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <h3>Jahit Bu Sari</h3>
+                <span class="badge badge-sage">Mitra Terkurasi</span>
+              </div>
+              <p class="small muted">Lowokwaru, Malang (1,2 km) • 4.9 (38 Ulasan Terverifikasi)</p>
+            </div>
+            <div style="text-align:right;">
+              <span class="tiny muted">Mulai dari</span>
+              <div style="font-family:var(--font-display); font-weight:700; color:var(--sage-dark);">Rp45.000</div>
+            </div>
+          </div>
+
+          <div class="chip-row" style="margin:12px 0;">
+            <span class="badge">Mesin Jahit &amp; Obras Lengkap</span>
+            <span class="badge">Spesialis Perca Nusantara</span>
+            <span class="badge">Toleransi Presisi ≤ 2 cm</span>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="porto">Portofolio Digital</button>
+            <button class="tab-btn" data-tab="ulasan">Ulasan &amp; Testimoni (38)</button>
+          </div>
+
+          <div id="tabPorto" class="grid-2" style="gap:12px;">
+            <div class="artwork-stage">
+              <div id="porto1"></div>
+              <p class="tiny muted" style="margin-top:8px;">Crop Jacket Perca Kawung • Selesai 3 hari</p>
+            </div>
+            <div class="artwork-stage">
+              <div id="porto2"></div>
+              <p class="tiny muted" style="margin-top:8px;">Kemeja Streetwear Tenun • Selesai 2 hari</p>
+            </div>
+          </div>
+
+          <div id="tabUlasan" style="display:none;" class="stack-sm">
+            <div class="card-sand">
+              <div class="row-between"><strong class="small">Nadia R. • Pelajar SMK</strong><span class="badge badge-mustard">5.0 ★ Terverifikasi</span></div>
+              <p class="small muted" style="margin-top:4px;">Hasil jahitannya sesuai AI Mockup 2D, perca Kawung di kerah rapi dan dikemas pakai kraft paper.</p>
+            </div>
+            <div class="card-sand">
+              <div class="row-between"><strong class="small">Raka P.</strong><span class="badge badge-mustard">5.0 ★ Terverifikasi</span></div>
+              <p class="small muted" style="margin-top:4px;">Antar langsung Rp0 bareng teman sekelas, Bu Sari teliti cek serat kain sebelum potong. Aman pakai Escrow.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkout Harga Terkunci & Escrow -->
+      <aside class="card stack-md">
+        <div>
+          <span class="eyebrow">Checkout Harga Terkunci</span>
+          <h2>Ringkasan &amp; Escrow</h2>
+        </div>
+
+        <div class="card-sand small">
+          <strong id="coTitle">Crop Jacket Perca Batik Kawung</strong>
+          <p class="muted" id="coMitra">Mitra: Jahit Bu Sari • Lowokwaru</p>
+        </div>
+
+        <div class="field" style="margin:0;">
+          <label>Metode Pengiriman Pakaian Lama</label>
+          <select class="select" id="deliverySelect">
+            <option value="0">Antar Langsung Rp0 (Group Order / Mandiri)</option>
+            <option value="10000">Kurir Lokal Malang (+Rp10.000)</option>
+          </select>
+        </div>
+
+        <label class="card-soft row-between small" style="cursor:pointer;">
+          <span>Tukar 100 Eco-Points (-Rp5.000)</span>
+          <input type="checkbox" id="useEcoPoints" checked />
+        </label>
+
+        <div class="field" style="margin:0;">
+          <label>Metode Pembayaran (Tanpa PayLater)</label>
+          <div class="chip-row" id="payMethodRow">
+            <button type="button" class="chip active">QRIS</button>
+            <button type="button" class="chip">E-Wallet</button>
+            <button type="button" class="chip">Transfer VA</button>
+          </div>
+        </div>
+
+        <div class="stack-sm small">
+          <div class="row-between"><span class="muted">Subtotal Jahit &amp; Perca (Harga Terkunci)</span><span id="coSub">Rp65.000</span></div>
+          <div class="row-between"><span class="muted">Ongkos Antar / Kurir</span><span id="coShip">Rp0</span></div>
+          <div class="row-between"><span class="muted">Diskon Eco-Points</span><span id="coDisc" style="color:var(--sage-dark);">-Rp5.000</span></div>
+          <div class="divider" style="margin:6px 0;"></div>
+          <div class="row-between" style="font-size:1.05rem;"><strong>Total Bayar Escrow</strong><strong id="coTotal" style="color:var(--sage-dark);">Rp60.000</strong></div>
+        </div>
+
+        <div class="card-soft tiny muted">
+          Dana ditahan aman oleh sistem <strong>Escrow</strong> dan baru cair ke penjahit (90% upah bersih) setelah pesanan selesai &amp; lolos Garansi Revisi 2×24 jam.
+        </div>
+
+        <button class="btn btn-primary btn-full" id="confirmCheckoutBtn">Bayar Aman via Escrow</button>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initAppShell('penjahit', 'konsumen');
+    const s = getState();
+
+    document.getElementById('porto1').innerHTML = renderFlatGarmentSVG({ style: 'Crop Jacket', perca: 'Perca Batik Kawung' });
+    document.getElementById('porto2').innerHTML = renderFlatGarmentSVG({ style: 'Streetwear', perca: 'Perca Tenun Nusantara' });
+    document.getElementById('coTitle').textContent = s.activeDesign.title;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tabPorto').style.display = btn.dataset.tab === 'porto' ? 'grid' : 'none';
+        document.getElementById('tabUlasan').style.display = btn.dataset.tab === 'ulasan' ? 'grid' : 'none';
+      });
+    });
+
+    document.querySelectorAll('#payMethodRow .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('#payMethodRow .chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+      });
+    });
+
+    function recalc() {
+      const sub = s.activeDesign.estPrice || 65000;
+      const ship = Number(document.getElementById('deliverySelect').value);
+      const disc = document.getElementById('useEcoPoints').checked ? 5000 : 0;
+      const total = Math.max(0, sub + ship - disc);
+      document.getElementById('coSub').textContent = formatRp(sub);
+      document.getElementById('coShip').textContent = formatRp(ship);
+      document.getElementById('coDisc').textContent = '-' + formatRp(disc);
+      document.getElementById('coTotal').textContent = formatRp(total);
+      return { sub, ship, disc, total };
+    }
+
+    document.getElementById('deliverySelect').addEventListener('change', recalc);
+    document.getElementById('useEcoPoints').addEventListener('change', recalc);
+    recalc();
+
+    document.getElementById('confirmCheckoutBtn').addEventListener('click', () => {
+      const { sub, disc, total } = recalc();
+      updateState(st => {
+        st.orderRW104.title = st.activeDesign.title;
+        st.orderRW104.subtotal = sub;
+        st.orderRW104.ecoDiscount = disc;
+        st.orderRW104.customerPaid = total;
+        st.orderRW104.mitraNet = Math.round(sub * 0.9);
+        st.orderRW104.platformFee = Math.round(sub * 0.1);
+        st.orderRW104.status = 'alert_sent';
+        st.orderRW104.escrowStatus = 'Ditahan di Escrow';
+      });
+      showToast('Pembayaran Escrow terverifikasi! Mengarahkan ke Tracking Pesanan...');
+      setTimeout(() => window.location.href = 'pesanan.html', 900);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Digital Tech-Pack &amp; Pre-Cutting — ReWear.ID Mitra</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Blueprint Pola Jahit Digital • Pesanan #RW-104</span>
+        <h1>AI Digital <span class="script-accent">Tech-Pack</span> (cm)</h1>
+      </div>
+      <span class="badge badge-alert">Batas Toleransi Presisi: ±2 cm</span>
+    </div>
+
+    <div class="split-main">
+      <!-- Gambar Pola Teknis Datar 2D + Referensi Mockup AI -->
+      <section class="card stack-md">
+        <div class="row-between" style="flex-wrap:wrap;">
+          <strong class="small" id="tpDesignTitle">Crop Jacket Perca Batik Kawung</strong>
+          <span class="badge badge-sage">Panduan Potong 2D</span>
+        </div>
+
+        <div class="artwork-stage" id="techpackSvgBox"></div>
+
+        <!-- Referensi Mockup Flux 2D (muncul otomatis bila sudah di-generate di Studio AI) -->
+        <div id="mitraMockupRef" style="display:none;" class="card-sand stack-sm">
+          <strong class="small">Referensi Hasil AI Live Mockup 2D (Konsumen):</strong>
+          <img id="mitraMockupImg" alt="Referensi Mockup 2D Konsumen" style="max-height:240px; width:auto; border-radius:12px; border:1px solid var(--border);" />
+        </div>
+
+        <div class="card-soft small">
+          <strong>Catatan Analisis Foto Awal (AI Vision):</strong>
+          <p class="muted" id="mitraVisionNote" style="margin-top:4px;"></p>
+        </div>
+
+        <div class="grid-4" id="cmSpecs"></div>
+
+        <div class="card-sand">
+          <strong class="small">Instruksi Jahit &amp; Perca Nusantara:</strong>
+          <ul id="mitraTechNotes" class="small muted" style="padding-left:18px; margin-top:6px; display:grid; gap:6px;"></ul>
+        </div>
+      </section>
+
+      <!-- Gerbang Wajib Pre-Cutting Check -->
+      <aside class="card stack-md">
+        <div>
+          <span class="eyebrow">Gerbang Wajib Sebelum Gunting Menyentuh Kain</span>
+          <h2>Pre-Cutting Check</h2>
+        </div>
+
+        <p class="small muted">
+          Status saat ini: <strong id="currentOrderState">-</strong>
+        </p>
+
+        <div class="field" style="margin:0;">
+          <label for="fiberNoteInput">Catatan Pemeriksaan Serat Fisik</label>
+          <textarea class="textarea" id="fiberNoteInput">Serat kain di bagian bahu agak tipis. Disarankan tambah patchwork penguat perca sebelum digunting.</textarea>
+        </div>
+
+        <div class="stack-sm">
+          <button type="button" class="btn btn-primary btn-full" id="passFiberBtn">
+            Serat Kain Kuat — Lanjut Potong &amp; Jahit
+          </button>
+          <button type="button" class="btn btn-danger btn-full" id="flagFiberBtn">
+            Kain Rapuh / Tipis — Kirim Alert ke Konsumen
+          </button>
+        </div>
+
+        <div class="card-soft tiny muted">
+          Perubahan di sini langsung tersinkron ke halaman <strong>Pesanan Konsumen</strong> (<code>pesanan.html</code>).
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>ReWear.ID Mitra — Digital Tech-Pack &amp; Pre-Cutting Check</span>
+    <span>Toleransi Presisi ≤ 2 cm • Eco-Packaging Kraft Paper</span>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initAppShell('mitra-techpack', 'mitra');
+
+    function renderTechPack() {
+      const s = getState();
+      const m = s.measurements;
+
+      document.getElementById('tpDesignTitle').textContent = s.activeDesign.title;
+      document.getElementById('mitraVisionNote').textContent =
+        s.activeDesign.detectedGarment || 'Belum ada catatan analisis foto awal.';
+
+      document.getElementById('techpackSvgBox').innerHTML = renderFlatGarmentSVG({
+        style: s.activeDesign.style,
+        perca: s.activeDesign.perca,
+        showTechLines: true,
+        measurements: m
+      });
+
+      const refWrap = document.getElementById('mitraMockupRef');
+      if (s.activeDesign.mockupImageUrl) {
+        refWrap.style.display = 'grid';
+        document.getElementById('mitraMockupImg').src = s.activeDesign.mockupImageUrl;
+      } else {
+        refWrap.style.display = 'none';
+      }
+
+      document.getElementById('cmSpecs').innerHTML = [
+        ['Lingkar Dada', m.chest + ' cm'],
+        ['Panjang Crop', m.cropLength + ' cm'],
+        ['Lebar Bahu', m.shoulder + ' cm'],
+        ['Panjang Lengan', m.sleeve + ' cm']
+      ].map(([k, v]) => `
+        <div class="card-sand" style="padding:12px;">
+          <span class="tiny muted">${k}</span>
+          <div style="font-family:var(--font-display); font-weight:700;">${v}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('mitraTechNotes').innerHTML = (s.activeDesign.techNotes || [])
+        .map(x => `<li>${x}</li>`).join('');
+      document.getElementById('currentOrderState').textContent = s.orderRW104.status;
+    }
+
+    document.getElementById('passFiberBtn').addEventListener('click', () => {
+      updateState(s => { s.orderRW104.status = 'sewing'; });
+      showToast('Pre-Cutting Check lolos! Status berubah ke proses jahit.');
+      renderTechPack();
+    });
+
+    document.getElementById('flagFiberBtn').addEventListener('click', () => {
+      const note = document.getElementById('fiberNoteInput').value.trim();
+      updateState(s => {
+        s.orderRW104.status = 'alert_sent';
+        s.orderRW104.preCuttingNote = note;
+      });
+      showToast('Alert Pre-Cutting Check terkirim ke halaman Pesanan Konsumen!');
+      renderTechPack();
+    });
+
+    renderTechPack();
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasbor Mitra Penjahit — ReWear.ID Mitra</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Portal Mitra Penjahit UMKM • Lowokwaru, Malang</span>
+        <h1 id="mitraHeader">Jahit Bu Sari <span class="script-accent">Studio</span></h1>
+      </div>
+      <span class="badge badge-sage">Lolos Kurasi &amp; Uji Kerapian Jahitan</span>
+    </div>
+
+    <!-- 4 Metrik Ringkas -->
+    <section class="grid-4">
+      <div class="card"><span class="tiny muted">Pesanan Masuk</span><div class="metric-val">1</div></div>
+      <div class="card"><span class="tiny muted">Sedang Dijahit</span><div class="metric-val">2</div></div>
+      <div class="card"><span class="tiny muted">Saldo Cair Siap Tarik</span><div class="metric-val" style="color:var(--sage-dark);" id="mAvail">Rp840.000</div></div>
+      <div class="card"><span class="tiny muted">Dana Tertahan Escrow</span><div class="metric-val" id="mHeld">Rp175.500</div></div>
+    </section>
+
+    <section class="section split-main">
+      <!-- Validasi Pesanan #RW-104 -->
+      <div class="card stack-md">
+        <div class="row-between">
+          <div>
+            <span class="eyebrow">Validasi Pesanan Masuk</span>
+            <h2>#RW-104 • <span id="mOrdTitle">Crop Jacket Perca Batik Kawung</span></h2>
+          </div>
+          <span class="badge badge-mustard" id="mOrdBadge">Aktif</span>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div class="card-sand small">
+            <strong>Konsumen:</strong> Nadia Rahma<br/>
+            <strong>Pengiriman:</strong> Antar Langsung Rp0<br/>
+            <strong>Kemasan Wajib:</strong> Eco-Packaging Kraft Paper
+          </div>
+          <div class="card-soft small">
+            <strong>Rincian Transparan 90% / 10%</strong><br/>
+            Nilai Pesanan: <span id="mSub">Rp65.000</span><br/>
+            Komisi Platform (10%): <span id="mFee">Rp6.500</span><br/>
+            <strong>Upah Bersih Mitra (90%): <span id="mNet">Rp58.500</span></strong>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="mitra-techpack.html" class="btn btn-primary">Buka AI Digital Tech-Pack &amp; Pre-Cutting Check</a>
+          <a href="mitra-dompet.html" class="btn btn-outline">Lihat Dompet Escrow</a>
+        </div>
+      </div>
+
+      <!-- Checklist Kurasi Mitra -->
+      <aside class="card stack-sm">
+        <span class="eyebrow">Status Kurasi &amp; Onboarding</span>
+        <h3>Syarat Kemitraan Terpenuhi</h3>
+        <ul class="small muted" style="padding-left:18px; display:grid; gap:8px;">
+          <li>Verifikasi portofolio jahitan &amp; kelengkapan mesin jahit/obras.</li>
+          <li>Lolos uji standar kerapian jahitan (toleransi ≤ 2 cm).</li>
+          <li>Portofolio digital gratis aktif di sisi konsumen.</li>
+          <li>Pelatihan penggunaan Digital Tech-Pack &amp; Pre-Cutting Check selesai.</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initAppShell('mitra-dashboard', 'mitra');
+    const s = getState();
+    document.getElementById('mAvail').textContent = formatRp(s.wallet.available);
+    document.getElementById('mHeld').textContent = formatRp(s.wallet.escrowHeld);
+    document.getElementById('mOrdTitle').textContent = s.orderRW104.title;
+    document.getElementById('mSub').textContent = formatRp(s.orderRW104.subtotal);
+    document.getElementById('mFee').textContent = formatRp(s.orderRW104.platformFee);
+    document.getElementById('mNet').textContent = formatRp(s.orderRW104.mitraNet);
+    document.getElementById('mOrdBadge').textContent = s.orderRW104.status.replace('_', ' ');
+  </script>
+</body>
+</html>
