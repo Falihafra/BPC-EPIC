@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Mitra Penjahit — ReWear.ID</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="floating-nav-root"></div>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Portal Mitra • Lowokwaru, Malang • Escrow 90/10</span>
+        <h1>Profil <span class="script-accent">Mitra Penjahit</span></h1>
+      </div>
+      <span class="badge badge-sage" id="mitraStatusBadge">Mitra Terverifikasi</span>
+    </div>
+
+    <div class="split-equal">
+      <section class="card stack-md">
+        <div>
+          <span class="eyebrow">Identitas Bengkel</span>
+          <h2>Data Usaha &amp; Kapasitas</h2>
+          <p class="small muted">Dipakai untuk pencocokan antrean jahit dan *Pre-Cutting Check*.</p>
+        </div>
+
+        <form id="mitraForm" class="stack-sm">
+          <div class="field" style="margin:0;">
+            <label for="mName">Nama Bengkel / Penjahit</label>
+            <input class="input" id="mName" type="text" required />
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field" style="margin:0;">
+              <label for="mArea">Lokasi / Kecamatan</label>
+              <input class="input" id="mArea" type="text" required />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="mHours">Jam Operasional</label>
+              <input class="input" id="mHours" type="text" required />
+            </div>
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field" style="margin:0;">
+              <label for="mCap">Kapasitas Jahit / Minggu</label>
+              <input class="input" id="mCap" type="number" min="1" max="200" required />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="mSpec">Spesialisasi Utama</label>
+              <input class="input" id="mSpec" type="text" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Simpan Profil Mitra</button>
+        </form>
+      </section>
+
+      <section class="card stack-md">
+        <div>
+          <span class="eyebrow">Kualitas &amp; Pencairan</span>
+          <h2>Ringkasan Escrow &amp; QC</h2>
+        </div>
+
+        <div class="card-soft stack-sm">
+          <div class="row-between">
+            <span class="small muted">Bagi Hasil Mitra</span>
+            <strong>90%</strong>
+          </div>
+          <div class="row-between">
+            <span class="small muted">Saldo Escrow Tersedia</span>
+            <strong id="mBalance">Rp0</strong>
+          </div>
+          <div class="row-between">
+            <span class="small muted">Pesanan Aktif</span>
+            <strong id="mOrders">0</strong>
+          </div>
+        </div>
+
+        <div class="card-sand small">
+          <strong>Catatan Pre-Cutting Check</strong>
+          <p class="tiny muted" style="margin-top:4px;">
+            Wajib cek kondisi serat, noda permanen, dan toleransi ukuran (±2 cm) sebelum pemotongan kain dimulai.
+          </p>
+        </div>
+
+        <div class="grid-2" style="gap:10px;">
+          <a href="mitra-dashboard.html" class="btn btn-outline">Dashboard Mitra</a>
+          <a href="mitra-dompet.html" class="btn btn-primary">Dompet &amp; Payout</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>ReWear.ID — Portal Mitra Penjahit</span>
+    <span>Pilot Lowokwaru, Kota Malang</span>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script>
+    initAppShell('mitra-profil', 'mitra');
+
+    function renderMitraProfile() {
+      const s = getState();
+      const mitra = s.mitraProfile || {
+        name: 'Atelier Jahit Lowokwaru',
+        area: 'Lowokwaru, Kota Malang',
+        hours: '08.00 – 17.00 WIB',
+        weeklyCapacity: 18,
+        specialty: 'Denim Upcycle & Perca Batik'
+      };
+
+      document.getElementById('mName').value = mitra.name;
+      document.getElementById('mArea').value = mitra.area;
+      document.getElementById('mHours').value = mitra.hours;
+      document.getElementById('mCap').value = mitra.weeklyCapacity;
+      document.getElementById('mSpec').value = mitra.specialty;
+
+      const balance = Number(s.mitraWallet?.balance ?? s.wallet?.balance ?? 0);
+      const ordersCount = Array.isArray(s.orders) ? s.orders.length : 0;
+      document.getElementById('mBalance').textContent = typeof formatRp === 'function' ? formatRp(balance) : `Rp${balance}`;
+      document.getElementById('mOrders').textContent = `${ordersCount} pesanan`;
+    }
+
+    document.getElementById('mitraForm').addEventListener('submit', e => {
+      e.preventDefault();
+      updateState(s => {
+        s.mitraProfile = {
+          name: document.getElementById('mName').value.trim(),
+          area: document.getElementById('mArea').value.trim(),
+          hours: document.getElementById('mHours').value.trim(),
+          weeklyCapacity: Number(document.getElementById('mCap').value),
+          specialty: document.getElementById('mSpec').value.trim()
+        };
+      });
+      showToast('Profil mitra berhasil disimpan.');
+      renderMitraProfile();
+    });
+
+    renderMitraProfile();
+  </script>
+</body>
+</html>

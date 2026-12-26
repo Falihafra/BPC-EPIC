@@ -16,25 +16,7 @@
         <span class="eyebrow">AI Live Mockup 2D &amp; Generator Tech-Pack</span>
         <h1>Studio AI <span class="script-accent">Upcycle</span></h1>
       </div>
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <span class="badge badge-sage" id="studioQuotaBadge">Sisa Gratis: 2/3</span>
-        <button type="button" class="btn btn-outline btn-sm" id="toggleApiKeyBtn">Hubungkan Cloudflare AI</button>
-      </div>
-    </div>
-
-    <div class="card-sand" id="apiKeyBox" style="display:none; margin-bottom:22px;">
-      <div class="row-between" style="flex-wrap:wrap;">
-        <div style="flex:1; min-width:240px;">
-          <p class="small"><strong>URL Cloudflare Worker (Llama Vision + Flux 2D Gratis)</strong></p>
-          <p class="tiny muted">
-            Cukup tempel URL Worker <code>*.workers.dev</code> milikmu. Token API tetap aman di dalam Cloudflare.
-          </p>
-        </div>
-        <div style="display:flex; gap:8px; flex:1; min-width:260px;">
-          <input class="input" id="workerUrlInput" type="url" placeholder="https://rewear-ai.akunmu.workers.dev" />
-          <button type="button" class="btn btn-primary btn-sm" id="saveApiKeyBtn">Simpan</button>
-        </div>
-      </div>
+      <span class="badge badge-sage" id="studioQuotaBadge">Sisa Gratis: 2/3</span>
     </div>
 
     <div class="split-main">
@@ -48,7 +30,7 @@
             <input type="file" id="garmentFileInput" accept="image/*" hidden />
             <strong id="uploadLabel">Klik untuk Unggah Foto Baju Lama</strong>
             <p class="tiny muted" style="margin-top:4px;">
-              Foto baju tampak depan utuh agar Llama Vision akurat membaca warna, bahan, dan potongan aslinya.
+              Unggah foto baju tampak depan utuh agar AI akurat membaca warna, bahan, dan potongan aslinya.
             </p>
           </label>
           <img
@@ -122,7 +104,7 @@
         </div>
 
         <div class="segmented" id="artworkModeToggle" style="display:none;">
-          <button type="button" class="active" data-view="mockup">Mockup 2D AI (Flux)</button>
+          <button type="button" class="active" data-view="mockup">Mockup 2D AI</button>
           <button type="button" data-view="techlines">Pola Garis Potong (cm)</button>
         </div>
 
@@ -131,7 +113,7 @@
         <div class="card-soft small">
           <strong>Analisis Foto Pakaian AI:</strong>
           <p class="muted" id="detectedGarmentTxt" style="margin-top:4px;">
-            Unggah foto pakaian lama agar Llama Vision menganalisis warna, bahan, dan kondisi serat awal.
+            Unggah foto pakaian lama agar AI dapat menganalisis warna, jenis bahan, dan kondisi serat awal.
           </p>
         </div>
 
@@ -156,8 +138,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>ReWear.ID — Studio AI Live Mockup 2D (Tanpa 3D / AR / Sablon)</span>
-    <span>Cloudflare Workers AI • Llama 3.2 Vision + Flux Schnell</span>
+    <span>ReWear.ID — Studio AI Live Mockup 2D &amp; Digital Tech-Pack (cm)</span>
+    <span>Fesyen Sirkular • Pilot Lowokwaru, Kota Malang</span>
   </footer>
 
   <script src="store.js"></script>
@@ -214,7 +196,6 @@
         s.activeDesign.detectedGarment || 'Unggah foto pakaian lama untuk analisis visual otomatis.';
       document.getElementById('techNotesList').innerHTML = (s.activeDesign.techNotes || [])
         .map(n => `<li>${n}</li>`).join('');
-      document.getElementById('workerUrlInput').value = s.cloudflareWorkerUrl || '';
 
       renderArtworkArea(s);
     }
@@ -224,17 +205,6 @@
         currentView = btn.dataset.view;
         renderArtworkArea(getState());
       });
-    });
-
-    document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
-      const box = document.getElementById('apiKeyBox');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    });
-
-    document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
-      const val = document.getElementById('workerUrlInput').value.trim();
-      updateState(s => { s.cloudflareWorkerUrl = val; });
-      showToast(val ? 'URL Cloudflare Worker tersimpan!' : 'URL dikosongkan (mode simulasi lokal).');
     });
 
     document.getElementById('garmentFileInput').addEventListener('change', e => {
@@ -283,8 +253,8 @@
 
       btn.disabled = true;
       btn.textContent = selectedFile
-        ? 'Menganalisis Foto (Llama Vision) & Membuat Mockup 2D...'
-        : 'Membuat AI Live Mockup 2D & Digital Tech-Pack...';
+        ? 'Menganalisis Foto & Menyusun Mockup 2D...'
+        : 'Menyusun AI Live Mockup 2D & Tech-Pack...';
 
       try {
         const res = await generateUpcycleMockupAndTechPack({
@@ -298,16 +268,10 @@
         });
 
         document.getElementById('resultSummary').textContent = `${res.summary} ${res.fiberReminder}`;
-        document.getElementById('apiModeBadge').textContent = res.usedCloudflare
-          ? (res.usedVision ? 'Cloudflare Vision + Flux 2D' : 'Cloudflare Flux 2D')
-          : 'Simulasi 2D Lokal';
+        document.getElementById('apiModeBadge').textContent = 'AI Live Mockup 2D';
 
         syncStudioUI(res.mockupImageUrl || null);
-        showToast(
-          res.usedVision
-            ? 'Foto berhasil dianalisis Llama Vision & Mockup 2D selesai!'
-            : 'Mockup 2D & Digital Tech-Pack berhasil dibuat.'
-        );
+        showToast('AI Live Mockup 2D & Digital Tech-Pack berhasil dibuat.');
       } catch (err) {
         showToast(err.message);
       } finally {
