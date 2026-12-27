@@ -3,9 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio AI 2D — ReWear.ID</title>
+  <title>Studio Desain AI — ReWear.ID</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .studio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .studio-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .upload-dropzone {
+      border: 1.5px dashed rgba(61, 79, 59, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      background: rgba(246, 243, 236, 0.7);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .upload-dropzone:hover {
+      border-color: #3d4f3b;
+      background: rgba(240, 235, 224, 0.9);
+    }
+    .upload-thumb {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0 auto 10px;
+      display: none;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(61, 79, 59, 0.25);
+      background: #fff;
+      color: #2f3b2e;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn.active {
+      background: #3d4f3b;
+      color: #fff;
+      border-color: #3d4f3b;
+    }
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: #f2eee6;
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .preview-tab {
+      border: none;
+      background: transparent;
+      color: #4b5548;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preview-tab.active {
+      background: #3d4f3b;
+      color: #fff;
+    }
+    .preview-tab:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .preview-stage {
+      position: relative;
+      min-height: 360px;
+      border: 1.5px dashed rgba(61, 79, 59, 0.25);
+      border-radius: 18px;
+      background: #faf8f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .preview-stage.has-media {
+      border-style: solid;
+      border-color: rgba(61, 79, 59, 0.15);
+      background: #fff;
+    }
+    .preview-single {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-single img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #f8f6f1;
+    }
+    .preview-compare {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .preview-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+    .compare-card {
+      background: #f8f6f1;
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .compare-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .compare-label {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #3d4f3b;
+    }
+    .preview-loading {
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 248, 243, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 20px;
+      z-index: 5;
+    }
+    .preview-loading.show {
+      display: flex;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(61, 79, 59, 0.2);
+      border-top-color: #3d4f3b;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .tech-notes-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+  </style>
 </head>
 <body>
   <div id="floating-nav-root"></div>
@@ -13,290 +200,457 @@
   <main class="page-shell">
     <div class="page-header">
       <div>
-        <span class="eyebrow">AI Live Mockup 2D &amp; Generator Tech-Pack</span>
-        <h1>Studio AI <span class="script-accent">Upcycle</span></h1>
+        <span class="eyebrow">Studio AI Upcycle • Live Mockup 2D • Estimasi Otomatis</span>
+        <h1>Studio <span class="script-accent">Desain AI</span></h1>
       </div>
-      <span class="badge badge-sage" id="studioQuotaBadge">Sisa Gratis: 2/3</span>
+      <span class="badge badge-sage" id="quotaBadge">Kuota Gratis: 3 / 3 • Top-Up: 0</span>
     </div>
 
-    <div class="split-main">
+    <div class="studio-layout">
+      <!-- PANEL KIRI: INPUT & KONTROL -->
       <section class="card stack-md">
         <div class="stack-sm">
-          <div class="row-between">
-            <p class="eyebrow">1. Foto Pakaian Lamamu</p>
-            <button type="button" class="btn btn-outline btn-sm" id="sampleDenimBtn">Pakai Contoh Denim</button>
-          </div>
-          <label class="dropzone" for="garmentFileInput">
-            <input type="file" id="garmentFileInput" accept="image/*" hidden />
-            <strong id="uploadLabel">Klik untuk Unggah Foto Baju Lama</strong>
-            <p class="tiny muted" style="margin-top:4px;">
-              Unggah foto baju tampak depan utuh agar AI akurat membaca warna, bahan, dan potongan aslinya.
+          <span class="eyebrow">1. Unggah Pakaian &amp; Referensi</span>
+          <label class="upload-dropzone" for="garmentFileInput" id="uploadDropzone">
+            <img id="uploadThumb" class="upload-thumb" alt="Foto pakaian diunggah" />
+            <div style="font-weight: 600;" id="uploadTitle">Pilih atau Ganti Foto Pakaian</div>
+            <p class="tiny muted" id="uploadSubtitle" style="margin-top: 4px;">
+              Format JPG/PNG • Foto langsung tampil di Pratinjau Desain kanan
             </p>
+            <input type="file" id="garmentFileInput" accept="image/*" hidden />
           </label>
-          <img
-            id="uploadedPreview"
-            alt="Pratinjau pakaian lama"
-            style="display:none; max-height:190px; width:auto; border-radius:12px; border:1px solid var(--border);"
+        </div>
+
+        <div class="field" style="margin: 0;">
+          <label for="baseGarmentInput">Jenis Pakaian Dasar</label>
+          <input
+            class="input"
+            id="baseGarmentInput"
+            type="text"
+            placeholder="Contoh: Kaos oversized putih, Kemeja cream, Jaket denim lama"
+            value="Kaos oversized putih"
           />
         </div>
 
-        <div>
-          <p class="eyebrow" style="margin-bottom:8px;">2. Pilih Template Cepat atau Kustom Manual</p>
-          <div class="chip-row" id="templateRow">
-            <button type="button" class="chip active" data-style="Crop Jacket" data-perca="Perca Batik Kawung">Crop Jacket Kawung</button>
-            <button type="button" class="chip" data-style="Streetwear" data-perca="Perca Tenun Nusantara">Kemeja Streetwear Tenun</button>
-            <button type="button" class="chip" data-style="Modifikasi Model" data-perca="Perca Batik Kawung">Blazer Vest Patchwork</button>
-            <button type="button" class="chip" data-style="Kustom Manual" data-perca="Perca Batik Kawung">Mode Kustom Manual</button>
+        <div class="stack-sm">
+          <span class="eyebrow">2. Gaya Upcycle</span>
+          <div class="chip-group" id="styleChips">
+            <button type="button" class="chip-btn active" data-style="Crop Jacket">Crop Jacket</button>
+            <button type="button" class="chip-btn" data-style="Streetwear">Streetwear</button>
+            <button type="button" class="chip-btn" data-style="Modifikasi Model">Modifikasi Model</button>
           </div>
         </div>
 
-        <div class="grid-2" style="gap:14px;">
-          <div class="field" style="margin:0;">
-            <label for="styleSelect">Gaya Jahitan</label>
-            <select class="select" id="styleSelect">
-              <option value="Crop Jacket">Crop Jacket</option>
-              <option value="Streetwear">Streetwear</option>
-              <option value="Modifikasi Model">Modifikasi Model</option>
-            </select>
-          </div>
-          <div class="field" style="margin:0;">
-            <label for="percaSelect">Perca Nusantara</label>
-            <select class="select" id="percaSelect">
-              <option value="Perca Batik Kawung">Perca Batik Kawung</option>
-              <option value="Perca Tenun Nusantara">Perca Tenun Nusantara</option>
-              <option value="Benang & Kancing Kontras">Benang &amp; Kancing Kontras</option>
-            </select>
+        <div class="stack-sm">
+          <span class="eyebrow">3. Material Perca Tradisional</span>
+          <div class="chip-group" id="percaChips">
+            <button type="button" class="chip-btn active" data-perca="Perca Batik Kawung">Perca Batik Kawung</button>
+            <button type="button" class="chip-btn" data-perca="Perca Tenun">Perca Tenun</button>
+            <button type="button" class="chip-btn" data-perca="Benang & Kancing">Benang &amp; Kancing</button>
           </div>
         </div>
 
-        <div>
-          <p class="eyebrow" style="margin-bottom:8px;">3. Titik Penempatan Perca</p>
-          <div class="chip-row" id="areaChips">
-            <button type="button" class="chip active">Kerah</button>
-            <button type="button" class="chip active">Saku Dada</button>
-            <button type="button" class="chip">Manset Lengan</button>
-            <button type="button" class="chip">Panel Punggung</button>
+        <div class="stack-sm">
+          <span class="eyebrow">4. Area Penempatan Perca</span>
+          <div class="chip-group" id="areaChips">
+            <button type="button" class="chip-btn active" data-area="Kerah">Kerah</button>
+            <button type="button" class="chip-btn active" data-area="Saku Dada">Saku Dada</button>
+            <button type="button" class="chip-btn" data-area="Lengan">Lengan</button>
+            <button type="button" class="chip-btn" data-area="Punggung">Punggung</button>
           </div>
         </div>
 
-        <div class="field" style="margin:0;">
-          <label for="customPrompt">Arahan Desain (Kustom Manual)</label>
-          <textarea class="textarea" id="customPrompt">Potong panjang jaket jadi model crop 48 cm, tambahkan aksen perca Batik Kawung di bagian kerah dan saku dada, ganti kancing kayu.</textarea>
+        <div class="field" style="margin: 0;">
+          <label for="promptInput">5. Prompt Desain Tambahan</label>
+          <textarea
+            class="input"
+            id="promptInput"
+            rows="3"
+            placeholder="Contoh: Ubah menjadi baju formal, warna tetap putih, tambahkan kerah batik dan ujung lengan flare."
+          ></textarea>
         </div>
 
-        <div class="card-soft row-between small">
-          <span>Acuan Ukuran Profil: <strong id="sizePreviewTxt">LD 92 • Crop 48 • Lengan 56 cm</strong></span>
-          <a href="profil.html" style="color:var(--sage-dark); font-weight:600;">Ubah</a>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-full" id="generateBtn">
-          Buat AI Live Mockup 2D Sekarang
+        <button type="button" id="generateBtn" class="btn btn-primary btn-full">
+          Generate Desain AI (1 Kuota)
         </button>
       </section>
 
+      <!-- PANEL KANAN: PRATINJAU FOTO ASLI & HASIL AI -->
       <section class="card stack-md">
-        <div class="row-between" style="flex-wrap:wrap;">
+        <div class="row-between" style="align-items: flex-start; gap: 12px;">
           <div>
-            <span class="eyebrow">Hasil Pratinjau 2D Datar</span>
-            <h2 id="resultTitle">Crop Jacket Perca Batik Kawung</h2>
+            <span class="eyebrow">Live Mockup 2D</span>
+            <h2 style="margin-top: 2px;">Pratinjau Desain</h2>
           </div>
-          <span class="badge badge-mustard" id="apiModeBadge">Siap Generate</span>
+          <span class="badge badge-sage" id="previewStatusBadge">Siap Digenerate</span>
         </div>
 
-        <div class="segmented" id="artworkModeToggle" style="display:none;">
-          <button type="button" class="active" data-view="mockup">Mockup 2D AI</button>
-          <button type="button" data-view="techlines">Pola Garis Potong (cm)</button>
+        <div class="preview-toolbar">
+          <div class="preview-tabs" role="tablist" aria-label="Mode pratinjau desain">
+            <button type="button" class="preview-tab active" id="tabOriginal">Foto Asli</button>
+            <button type="button" class="preview-tab" id="tabAi" disabled>Hasil AI</button>
+            <button type="button" class="preview-tab" id="tabCompare" disabled>Bandingkan</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="downloadAiBtn" style="display: none;">
+            Unduh Hasil AI
+          </button>
         </div>
 
-        <div class="artwork-stage" id="resultArtwork"></div>
+        <div class="preview-stage" id="previewStage">
+          <div class="preview-loading" id="previewLoading">
+            <div class="spinner"></div>
+            <strong>Merancang Mockup 2D...</strong>
+            <p class="tiny muted">Menganalisis foto pakaian dan menyesuaikan detail permintaanmu.</p>
+          </div>
 
-        <div class="card-soft small">
-          <strong>Analisis Foto Pakaian AI:</strong>
-          <p class="muted" id="detectedGarmentTxt" style="margin-top:4px;">
-            Unggah foto pakaian lama agar AI dapat menganalisis warna, jenis bahan, dan kondisi serat awal.
+          <div id="previewEmpty" style="text-align: center; max-width: 340px;">
+            <strong style="display: block; margin-bottom: 6px;">Pratinjau 2D akan muncul di sini</strong>
+            <p class="small muted">
+              Unggah foto pakaian lama di sebelah kiri untuk melihat pratinjau langsung, lalu klik Generate Desain AI.
+            </p>
+          </div>
+
+          <div id="previewSingle" class="preview-single" style="display: none;">
+            <img id="previewSingleImg" alt="Pratinjau pakaian" />
+            <span class="tiny muted" id="previewSingleCaption"></span>
+          </div>
+
+          <div id="previewCompare" class="preview-compare" style="display: none;">
+            <div class="compare-card">
+              <span class="compare-label">Foto Asli</span>
+              <img id="compareOrigImg" alt="Foto asli pakaian" />
+            </div>
+            <div class="compare-card">
+              <span class="compare-label">Hasil AI</span>
+              <img id="compareAiImg" alt="Hasil desain AI" />
+            </div>
+          </div>
+        </div>
+
+        <!-- HASIL ANALISIS & TECH-PACK -->
+        <div class="card-soft stack-sm">
+          <span class="eyebrow">Hasil Analisis &amp; Tech-Pack</span>
+          <div class="row-between" style="gap: 10px; align-items: baseline;">
+            <strong id="designTitle">Crop Jacket Batik Kawung</strong>
+            <span class="badge badge-sage" id="designEstPrice">Estimasi Rp65.000</span>
+          </div>
+          <p class="small">
+            <strong>Analisis Foto AI:</strong>
+            <span id="designAnalysis" class="muted">
+              Unggah foto pakaian lalu klik Generate untuk melihat analisis dan catatan potong otomatis.
+            </span>
           </p>
-        </div>
-
-        <p class="small muted" id="resultSummary">
-          Klik tombol di sebelah kiri untuk menghasilkan pratinjau 2D dan instruksi pola Digital Tech-Pack (cm).
-        </p>
-
-        <div class="card-sand stack-sm">
-          <div class="row-between">
-            <strong class="small">Ringkasan Digital Tech-Pack (cm)</strong>
-            <strong style="color:var(--sage-dark);" id="estPriceTxt">Est. Rp65.000</strong>
+          <p class="small">
+            <strong>Ringkasan:</strong>
+            <span id="designSummary" class="muted">
+              Pratinjau 2D dengan penempatan aksen perca sesuai pilihanmu.
+            </span>
+          </p>
+          <p class="small">
+            <strong>Peringatan Serat:</strong>
+            <span id="designFiber" class="muted">
+              Wajib lakukan Pre-Cutting Check sebelum pemotongan kain.
+            </span>
+          </p>
+          <div id="techNotesWrap" style="display: none;">
+            <strong class="small">Catatan Teknis Penjahit:</strong>
+            <ul class="tech-notes-list tiny muted" id="techNotesList"></ul>
           </div>
-          <ul id="techNotesList" class="small muted" style="padding-left:18px; display:grid; gap:6px;"></ul>
         </div>
 
-        <div class="grid-2" style="gap:10px;">
-          <button type="button" class="btn btn-outline" id="saveFavBtn">Simpan Favorit</button>
-          <a href="penjahit.html" class="btn btn-primary">Pilih Penjahit Lokal</a>
+        <div class="grid-2" style="gap: 10px;">
+          <button type="button" id="saveFavBtn" class="btn btn-outline">Simpan Favorit</button>
+          <a href="penjahit.html" id="confirmTailorBtn" class="btn btn-primary" style="text-align: center;">
+            Konfirmasi Desain &amp; Pilih Penjahit &rarr;
+          </a>
         </div>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <span>ReWear.ID — Studio AI Live Mockup 2D &amp; Digital Tech-Pack (cm)</span>
-    <span>Fesyen Sirkular • Pilot Lowokwaru, Kota Malang</span>
+    <span>ReWear.ID — Studio Desain AI</span>
+    <span>Pilot Lowokwaru, Kota Malang</span>
   </footer>
 
   <script src="store.js"></script>
   <script src="app.js"></script>
   <script src="api-generate.js"></script>
   <script>
-    initAppShell('studio', 'konsumen');
+    initAppShell('studio-ai', 'konsumen');
 
-    let selectedFile = null;
-    let baseGarment = 'Jaket Denim Lama';
-    let latestLiveImage = null;
-    let currentView = 'mockup';
+    let uploadedFile = null;
+    let originalPhotoUrl = '';
+    let aiMockupUrl = '';
+    let activePreviewMode = 'original'; // 'original' | 'ai' | 'compare'
 
-    function renderArtworkArea(state) {
-      const imgSrc = latestLiveImage || state.activeDesign.mockupImageUrl;
-      const toggleEl = document.getElementById('artworkModeToggle');
-      const artworkBox = document.getElementById('resultArtwork');
+    let selectedStyle = 'Crop Jacket';
+    let selectedPerca = 'Perca Batik Kawung';
+    let selectedAreas = ['Kerah', 'Saku Dada'];
 
-      toggleEl.style.display = imgSrc ? 'grid' : 'none';
-      toggleEl.querySelectorAll('button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === currentView);
-      });
+    const els = {
+      quotaBadge: document.getElementById('quotaBadge'),
+      fileInput: document.getElementById('garmentFileInput'),
+      uploadThumb: document.getElementById('uploadThumb'),
+      uploadTitle: document.getElementById('uploadTitle'),
+      uploadSubtitle: document.getElementById('uploadSubtitle'),
+      baseGarment: document.getElementById('baseGarmentInput'),
+      promptInput: document.getElementById('promptInput'),
+      generateBtn: document.getElementById('generateBtn'),
+      statusBadge: document.getElementById('previewStatusBadge'),
+      tabOriginal: document.getElementById('tabOriginal'),
+      tabAi: document.getElementById('tabAi'),
+      tabCompare: document.getElementById('tabCompare'),
+      downloadAiBtn: document.getElementById('downloadAiBtn'),
+      previewStage: document.getElementById('previewStage'),
+      previewLoading: document.getElementById('previewLoading'),
+      previewEmpty: document.getElementById('previewEmpty'),
+      previewSingle: document.getElementById('previewSingle'),
+      previewSingleImg: document.getElementById('previewSingleImg'),
+      previewSingleCaption: document.getElementById('previewSingleCaption'),
+      previewCompare: document.getElementById('previewCompare'),
+      compareOrigImg: document.getElementById('compareOrigImg'),
+      compareAiImg: document.getElementById('compareAiImg'),
+      designTitle: document.getElementById('designTitle'),
+      designEstPrice: document.getElementById('designEstPrice'),
+      designAnalysis: document.getElementById('designAnalysis'),
+      designSummary: document.getElementById('designSummary'),
+      designFiber: document.getElementById('designFiber'),
+      techNotesWrap: document.getElementById('techNotesWrap'),
+      techNotesList: document.getElementById('techNotesList'),
+      saveFavBtn: document.getElementById('saveFavBtn')
+    };
 
-      if (imgSrc && currentView === 'mockup') {
-        artworkBox.innerHTML = `
-          <img src="${imgSrc}" alt="AI Live Mockup 2D ${state.activeDesign.title}" style="width:100%; border-radius:12px; border:1px solid var(--border);" />
-        `;
-      } else {
-        artworkBox.innerHTML = renderFlatGarmentSVG({
-          style: state.activeDesign.style,
-          perca: state.activeDesign.perca,
-          showTechLines: true,
-          measurements: state.measurements
-        });
-      }
-    }
-
-    function syncStudioUI(liveImageOverride = null) {
-      if (liveImageOverride) {
-        latestLiveImage = liveImageOverride;
-        currentView = 'mockup';
-      }
-
+    function refreshQuotaBadge() {
       const s = getState();
-      document.getElementById('studioQuotaBadge').textContent =
-        `Sisa Gratis: ${s.quota.freeRemaining}/${s.quota.freeMax}${s.quota.topUpSaved ? ` (+${s.quota.topUpSaved} Top-Up)` : ''}`;
-      document.getElementById('sizePreviewTxt').textContent =
-        `LD ${s.measurements.chest} • Crop ${s.measurements.cropLength} • Lengan ${s.measurements.sleeve} cm`;
-      document.getElementById('styleSelect').value = s.activeDesign.style || 'Crop Jacket';
-      document.getElementById('percaSelect').value = s.activeDesign.perca || 'Perca Batik Kawung';
-      document.getElementById('resultTitle').textContent = s.activeDesign.title;
-      document.getElementById('estPriceTxt').textContent = `Est. ${formatRp(s.activeDesign.estPrice)}`;
-      document.getElementById('detectedGarmentTxt').textContent =
-        s.activeDesign.detectedGarment || 'Unggah foto pakaian lama untuk analisis visual otomatis.';
-      document.getElementById('techNotesList').innerHTML = (s.activeDesign.techNotes || [])
-        .map(n => `<li>${n}</li>`).join('');
-
-      renderArtworkArea(s);
+      const freeRem = s.quota?.freeRemaining ?? 0;
+      const freeMax = s.quota?.freeMax ?? 3;
+      const topUp = s.quota?.topUpSaved ?? 0;
+      els.quotaBadge.textContent = `Kuota Gratis: ${freeRem} / ${freeMax} • Top-Up: ${topUp}`;
     }
 
-    document.querySelectorAll('#artworkModeToggle button').forEach(btn => {
+    function renderPreview() {
+      const hasOrig = Boolean(originalPhotoUrl);
+      const hasAi = Boolean(aiMockupUrl);
+
+      els.tabOriginal.disabled = !hasOrig;
+      els.tabAi.disabled = !hasAi;
+      els.tabCompare.disabled = !(hasOrig && hasAi);
+      els.downloadAiBtn.style.display = hasAi ? 'inline-flex' : 'none';
+
+      if (activePreviewMode === 'compare' && !(hasOrig && hasAi)) {
+        activePreviewMode = hasAi ? 'ai' : 'original';
+      } else if (activePreviewMode === 'ai' && !hasAi) {
+        activePreviewMode = 'original';
+      } else if (activePreviewMode === 'original' && !hasOrig && hasAi) {
+        activePreviewMode = 'ai';
+      }
+
+      els.tabOriginal.classList.toggle('active', activePreviewMode === 'original');
+      els.tabAi.classList.toggle('active', activePreviewMode === 'ai');
+      els.tabCompare.classList.toggle('active', activePreviewMode === 'compare');
+
+      if (!hasOrig && !hasAi) {
+        els.previewStage.classList.remove('has-media');
+        els.previewEmpty.style.display = 'block';
+        els.previewSingle.style.display = 'none';
+        els.previewCompare.style.display = 'none';
+        return;
+      }
+
+      els.previewStage.classList.add('has-media');
+      els.previewEmpty.style.display = 'none';
+
+      if (activePreviewMode === 'compare' && hasOrig && hasAi) {
+        els.previewSingle.style.display = 'none';
+        els.previewCompare.style.display = 'grid';
+        els.compareOrigImg.src = originalPhotoUrl;
+        els.compareAiImg.src = aiMockupUrl;
+      } else {
+        els.previewCompare.style.display = 'none';
+        els.previewSingle.style.display = 'flex';
+        const showAi = activePreviewMode === 'ai' && hasAi;
+        els.previewSingleImg.src = showAi ? aiMockupUrl : originalPhotoUrl;
+        els.previewSingleCaption.textContent = showAi
+          ? 'Hasil Mockup 2D dari Studio AI'
+          : 'Foto asli pakaian yang baru diunggah';
+      }
+    }
+
+    // Upload foto -> langsung tampil di pratinjau kanan
+    els.fileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      uploadedFile = file;
+      const reader = new FileReader();
+      reader.onload = () => {
+        originalPhotoUrl = reader.result;
+        aiMockupUrl = ''; // reset hasil lama saat ganti foto baru
+
+        els.uploadThumb.src = originalPhotoUrl;
+        els.uploadThumb.style.display = 'block';
+        els.uploadTitle.textContent = 'Ganti Foto Pakaian';
+        els.uploadSubtitle.textContent = `File terpilih: ${file.name}`;
+
+        activePreviewMode = 'original';
+        els.statusBadge.textContent = 'Foto Asli Siap';
+        renderPreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Pilihan Gaya Upcycle (single select)
+    document.querySelectorAll('#styleChips .chip-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        currentView = btn.dataset.view;
-        renderArtworkArea(getState());
+        document.querySelectorAll('#styleChips .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedStyle = btn.dataset.style;
       });
     });
 
-    document.getElementById('garmentFileInput').addEventListener('change', e => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      selectedFile = f;
-      baseGarment = f.name.replace(/\.[^.]+$/, '');
-      document.getElementById('uploadLabel').textContent = `Foto Siap Dianalisis: ${f.name}`;
-      const img = document.getElementById('uploadedPreview');
-      img.src = URL.createObjectURL(f);
-      img.style.display = 'block';
+    // Pilihan Material Perca (single select)
+    document.querySelectorAll('#percaChips .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#percaChips .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedPerca = btn.dataset.perca;
+      });
     });
 
-    document.getElementById('sampleDenimBtn').addEventListener('click', () => {
-      selectedFile = null;
-      baseGarment = 'Jaket Denim Lama';
-      document.getElementById('garmentFileInput').value = '';
-      document.getElementById('uploadedPreview').style.display = 'none';
-      document.getElementById('uploadLabel').textContent = 'Contoh Aktif: Jaket Denim Lama (Cek Serat Awal: Baik)';
-      showToast('Contoh Jaket Denim Lama dipilih.');
-    });
-
-    document.querySelectorAll('#templateRow .chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#templateRow .chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        if (chip.dataset.style !== 'Kustom Manual') {
-          document.getElementById('styleSelect').value = chip.dataset.style;
-          document.getElementById('percaSelect').value = chip.dataset.perca;
-        } else {
-          document.getElementById('customPrompt').focus();
+    // Pilihan Area Perca (multi select)
+    document.querySelectorAll('#areaChips .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        const activeBtns = [...document.querySelectorAll('#areaChips .chip-btn.active')];
+        selectedAreas = activeBtns.map(b => b.dataset.area);
+        if (!selectedAreas.length) {
+          btn.classList.add('active');
+          selectedAreas = [btn.dataset.area];
         }
       });
     });
 
-    document.querySelectorAll('#areaChips .chip').forEach(c => {
-      c.addEventListener('click', () => c.classList.toggle('active'));
+    // Switch tab pratinjau
+    els.tabOriginal.addEventListener('click', () => {
+      if (!originalPhotoUrl) return;
+      activePreviewMode = 'original';
+      renderPreview();
+    });
+    els.tabAi.addEventListener('click', () => {
+      if (!aiMockupUrl) return;
+      activePreviewMode = 'ai';
+      renderPreview();
+    });
+    els.tabCompare.addEventListener('click', () => {
+      if (!(originalPhotoUrl && aiMockupUrl)) return;
+      activePreviewMode = 'compare';
+      renderPreview();
     });
 
-    document.getElementById('generateBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('generateBtn');
-      const style = document.getElementById('styleSelect').value;
-      const perca = document.getElementById('percaSelect').value;
-      const promptText = document.getElementById('customPrompt').value.trim();
-      const areas = [...document.querySelectorAll('#areaChips .chip.active')].map(c => c.textContent);
+    // Unduh hasil AI
+    els.downloadAiBtn.addEventListener('click', () => {
+      if (!aiMockupUrl) return;
+      const a = document.createElement('a');
+      a.href = aiMockupUrl;
+      a.download = `rewear-mockup-${Date.now()}.png`;
+      a.click();
+    });
 
-      btn.disabled = true;
-      btn.textContent = selectedFile
-        ? 'Menganalisis Foto & Menyusun Mockup 2D...'
-        : 'Menyusun AI Live Mockup 2D & Tech-Pack...';
+    // Generate Desain AI
+    els.generateBtn.addEventListener('click', async () => {
+      const s = getState();
+      const baseGarment = els.baseGarment.value.trim() || 'Pakaian Lama';
+      const promptText = els.promptInput.value.trim();
+
+      els.generateBtn.disabled = true;
+      els.generateBtn.textContent = 'Sedang Memproses AI...';
+      els.statusBadge.textContent = 'Memproses AI...';
+      els.previewLoading.classList.add('show');
 
       try {
-        const res = await generateUpcycleMockupAndTechPack({
+        const result = await generateUpcycleMockupAndTechPack({
           baseGarment,
-          style,
-          perca,
+          style: selectedStyle,
+          perca: selectedPerca,
           promptText,
-          areas,
-          measurements: getState().measurements,
-          uploadedFile: selectedFile
+          areas: selectedAreas,
+          measurements: s.measurements || {},
+          uploadedFile
         });
 
-        document.getElementById('resultSummary').textContent = `${res.summary} ${res.fiberReminder}`;
-        document.getElementById('apiModeBadge').textContent = 'AI Live Mockup 2D';
+        aiMockupUrl = result.mockupImageUrl || '';
+        els.designTitle.textContent = result.title || `${selectedStyle} ${selectedPerca.replace('Perca ', '')}`;
+        const est = Number(result.estimatedPrice) || 65000;
+        els.designEstPrice.textContent = `Estimasi ${typeof formatRp === 'function' ? formatRp(est) : 'Rp' + est.toLocaleString('id-ID')}`;
+        els.designAnalysis.textContent = result.detectedGarment || 'Analisis selesai.';
+        els.designSummary.textContent = result.summary || `Pratinjau 2D untuk ${baseGarment}.`;
+        els.designFiber.textContent = result.fiberReminder || 'Wajib lakukan Pre-Cutting Check sebelum pemotongan kain.';
 
-        syncStudioUI(res.mockupImageUrl || null);
-        showToast('AI Live Mockup 2D & Digital Tech-Pack berhasil dibuat.');
+        if (Array.isArray(result.techNotes) && result.techNotes.length) {
+          els.techNotesWrap.style.display = 'block';
+          els.techNotesList.innerHTML = result.techNotes.map(n => `<li>${n}</li>`).join('');
+        }
+
+        // Tampilkan berdampingan jika ada foto asli, atau langsung Hasil AI jika tanpa foto
+        activePreviewMode = originalPhotoUrl && aiMockupUrl ? 'compare' : 'ai';
+        els.statusBadge.textContent = 'Mockup 2D Siap';
+        refreshQuotaBadge();
+        renderPreview();
+        if (typeof showToast === 'function') showToast('Mockup 2D berhasil dibuat!');
       } catch (err) {
-        showToast(err.message);
+        els.statusBadge.textContent = 'Gagal Memproses';
+        if (typeof showToast === 'function') {
+          showToast(err.message || 'Gagal memproses desain AI.');
+        } else {
+          alert(err.message || 'Gagal memproses desain AI.');
+        }
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Buat AI Live Mockup 2D Sekarang';
+        els.previewLoading.classList.remove('show');
+        els.generateBtn.disabled = false;
+        els.generateBtn.textContent = 'Generate Desain AI (1 Kuota)';
       }
     });
 
-    document.getElementById('saveFavBtn').addEventListener('click', () => {
-      const d = getState().activeDesign;
-      updateState(s => {
-        s.favorites.unshift({
-          id: 'fav-' + Date.now(),
-          title: d.title,
-          base: d.baseGarment,
-          style: d.style,
-          perca: d.perca,
-          estPrice: d.estPrice,
-          source: 'Mockup AI Kamu'
+    // Simpan Favorit
+    els.saveFavBtn.addEventListener('click', () => {
+      const s = getState();
+      const active = s.activeDesign || {
+        title: els.designTitle.textContent,
+        baseGarment: els.baseGarment.value.trim(),
+        perca: selectedPerca,
+        estPrice: 65000
+      };
+      updateState(st => {
+        st.favorites = st.favorites || [];
+        st.favorites.unshift({
+          title: active.title,
+          base: active.baseGarment || els.baseGarment.value.trim(),
+          perca: active.perca || selectedPerca,
+          estPrice: active.estPrice || 65000
         });
       });
-      showToast('Desain disimpan ke Desain Favorit di halaman Profil.');
+      if (typeof showToast === 'function') showToast('Desain disimpan ke Favorit di Profil.');
     });
 
-    syncStudioUI();
+    // Inisialisasi awal dari state bila sudah ada desain sebelumnya
+    (function hydrateInitial() {
+      refreshQuotaBadge();
+      const s = getState();
+      if (s.activeDesign) {
+        if (s.activeDesign.title) els.designTitle.textContent = s.activeDesign.title;
+        if (s.activeDesign.estPrice) {
+          els.designEstPrice.textContent = `Estimasi ${typeof formatRp === 'function' ? formatRp(s.activeDesign.estPrice) : 'Rp' + s.activeDesign.estPrice}`;
+        }
+        if (s.activeDesign.detectedGarment) els.designAnalysis.textContent = s.activeDesign.detectedGarment;
+        if (s.activeDesign.mockupImageUrl) {
+          aiMockupUrl = s.activeDesign.mockupImageUrl;
+          activePreviewMode = 'ai';
+          els.statusBadge.textContent = 'Mockup Tersimpan';
+        }
+      }
+      renderPreview();
+    })();
   </script>
 </body>
 </html>
